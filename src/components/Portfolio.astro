@@ -1,0 +1,188 @@
+---
+import "@fontsource-variable/dm-sans/index.css";
+import { portfolio } from "@/data/work";
+import "../styles/portfolio.css";
+const { slug, es } = Astro.props;
+const { t, featured, more, jobs, github } = portfolio(es);
+const home = es ? "/es/" : "/";
+const item = featured.find((p) => p.slug === slug);
+const suffix = item ? "projects/" + slug + "/" : "";
+const name = "Ricardo Bermúdez";
+const role = "Software Engineer & Product Builder";
+const intro = t(
+  "I design and build web and mobile products, from the first sketch to the app store.",
+  "Diseño y desarrollo productos web y móviles, desde el primer boceto hasta la publicación.",
+);
+const projects = t("Projects", "Proyectos");
+const experience = t("Experience", "Experiencia");
+const contact = t("Contact", "Contacto");
+const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
+---
+
+<!doctype html>
+<html lang={es ? "es" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{item?item.name+' — '+name:name+' — '+role}</title>
+    <meta name="description" content={item?.line ?? intro} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={home}>
+        rb<span>.</span>
+      </a>
+      <nav>
+        <a href={home + "#projects"}>{projects}</a>
+        <a href={home + "#experience"}>{experience}</a>
+        <a href={home + "#contact"}>{contact}</a>
+      </nav>
+      <a
+        id="language"
+        href={(es ? "/" : "/es/") + suffix}
+        lang={es ? "en" : "es"}
+        aria-label={es ? "English" : "Español"}
+      >
+        {es ? "EN" : "ES"} ↗
+      </a>
+    </header>
+    <main>
+      {item ? (
+        <article>
+          <div>
+            <a href={home + "#projects"}>← {projects}</a>
+            <h1>{item.name}</h1>
+            <strong>{item.line}</strong>
+            <p>{item.story}</p>
+            <h2>{t("My role", "Mi aporte")}</h2>
+            <p>
+              {t(
+                "I created " +
+                  item.name +
+                  " and took it from concept through interface design, development and deployment.",
+                "Creé " +
+                  item.name +
+                  " y me encargué de la idea, el diseño de interfaz, el desarrollo y el despliegue.",
+              )}
+            </p>
+            <p>{item.stack}</p>
+            {item.href ? (
+              <a class="button" href={item.href}>
+                {item.action} ↗
+              </a>
+            ) : (
+              <strong>{item.action}</strong>
+            )}
+          </div>
+          <figure class={item.slug}>
+            <img src={"/work/" + slug + ".webp"} alt={item.alt} />
+            <figcaption>{item.alt}</figcaption>
+          </figure>
+        </article>
+      ) : (
+        <>
+          <section class="intro">
+            <div class="location">Medellín, Colombia</div>
+            <h1>
+              {name}
+              <span>.</span>
+            </h1>
+            <div class="bio">
+              <h2>
+                Software Engineer
+                <br />
+                &amp; <em>Product Builder</em>
+              </h2>
+              <div>
+                <p>{intro}</p>
+                <div class="links">
+                  <a class="button" href="#contact">
+                    {t("Get in touch", "Hablemos")} ↗
+                  </a>
+                  <a href={github}>GitHub ↗</a>
+                  <a href={linkedin}>LinkedIn ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="projects">
+            <h2>{t("Selected work", "Proyectos destacados")}</h2>
+            <div class="gallery">
+              {featured.map((p) => (
+                <a href={home + "projects/" + p.slug + "/"}>
+                  <div class={"shot " + p.slug}>
+                    <img src={"/work/" + p.slug + ".webp"} alt={p.alt} />
+                  </div>
+                  <h3>
+                    {p.name} <span>↗</span>
+                  </h3>
+                  <small>{p.type}</small>
+                  <p>{p.line}</p>
+                </a>
+              ))}
+            </div>
+            <h2>{t("More projects", "Más proyectos")}</h2>
+            {more.map(([title, desc, label, url]) => (
+              <div class="row">
+                <strong>{title}</strong>
+                <div>{desc}</div>
+                {url ? <a href={url}>{label} ↗</a> : <small>{label}</small>}
+              </div>
+            ))}
+          </section>
+          <section id="experience">
+            <h2>{experience}</h2>
+            {jobs.map(([company, position, date, summary]) => (
+              <div class="job">
+                <div>
+                  <h3>{company}</h3>
+                  <small>{date}</small>
+                </div>
+                <div>
+                  <strong>{position}</strong>
+                  <p>{summary}</p>
+                </div>
+              </div>
+            ))}
+          </section>
+          <section id="about">
+            <h2>{t("About me", "Sobre mí")}</h2>
+            <p>
+              {t(
+                "I studied graphic design and digital marketing. Today I work across interfaces, APIs and mobile apps, with a focus on making complex tasks easier to complete.",
+                "Me formé en diseño gráfico y marketing digital. Hoy trabajo en interfaces, APIs y aplicaciones móviles para simplificar tareas complejas.",
+              )}
+            </p>
+            <p>
+              TypeScript · React · Vue · Angular · Node.js · React Native ·
+              Flutter
+            </p>
+            <button class="button" id="cv">
+              {t("Print or save CV", "Imprimir o guardar CV")} ↓
+            </button>
+          </section>
+        </>
+      )}
+    </main>
+    <footer id="contact">
+      <h2>{t("Let’s work together", "Trabajemos juntos")}</h2>
+      <div class="links">
+        <a href="mailto:ribermudezt@gmail.com">ribermudezt@gmail.com ↗</a>
+        <a href={linkedin}>LinkedIn ↗</a>
+        <a href={github}>GitHub ↗</a>
+        <a href="https://wa.me/573145063381">WhatsApp ↗</a>
+      </div>
+    </footer>
+    <script>
+      document
+        .querySelector("#cv")
+        ?.addEventListener("click", () => window.print());
+      const lang = document.querySelector<HTMLAnchorElement>("#language");
+      function sync() {
+        if (lang) lang.hash = location.hash;
+      }
+      sync();
+      window.addEventListener("hashchange", sync);
+    </script>
+  </body>
+</html>

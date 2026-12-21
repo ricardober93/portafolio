@@ -1,0 +1,377 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: min(1120px, 88%);
+  font:
+    16px/1.55 "DM Sans Variable",
+    sans-serif;
+  background: #fcfbf8;
+  color: #20221f;
+  --line: 1px solid #deded8;
+  --accent: #b74724;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+a:hover,
+span {
+  color: var(--accent);
+}
+header,
+nav,
+.links,
+.bio,
+.row,
+.job,
+article,
+h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+header {
+  height: 84px;
+  border-bottom: var(--line);
+  font-size: 15px;
+}
+.brand {
+  font-size: 36px;
+  letter-spacing: -0.09em;
+  font-weight: 850;
+}
+nav {
+  margin-left: auto;
+  gap: 34px;
+}
+#language {
+  border-left: var(--line);
+  padding-left: 24px;
+}
+section,
+footer {
+  padding: 60px 0;
+  border-bottom: var(--line);
+}
+.intro {
+  padding: clamp(54px, 6vw, 90px) 0;
+}
+.location,
+small {
+  font-size: 14px;
+  color: #606158;
+}
+.location:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 10px;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(40px, 9.7vw, 123px);
+  line-height: 1.04;
+  letter-spacing: -0.077em;
+  font-weight: 600;
+  margin: 18px 0 36px;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin-bottom: 32px;
+  font-weight: 550;
+}
+.bio h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  margin: 0;
+  line-height: 1.02;
+}
+em {
+  font:
+    italic 1.07em/1 Georgia,
+    serif;
+  color: var(--accent);
+}
+.bio > div {
+  max-width: 430px;
+  width: 45%;
+}
+p,
+.row div {
+  color: #545650;
+}
+.bio p,
+article p,
+#about p {
+  font-size: 18px;
+  max-width: 650px;
+}
+.links {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 15px;
+  margin-top: 22px;
+}
+.button {
+  display: inline-block;
+  background: #252621;
+  border: 0;
+  color: white;
+  border-radius: 40px;
+  padding: 13px 21px;
+  font:
+    600 15px "DM Sans Variable",
+    sans-serif;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--accent);
+  color: white;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.shot,
+figure {
+  text-align: center;
+  padding-top: 12%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.shot {
+  aspect-ratio: 1.05;
+}
+.kampeon {
+  background: #f1c4ae;
+}
+.vera {
+  background: #b4d2cb;
+}
+.balota {
+  background: #cdc2eb;
+}
+img {
+  width: 61%;
+  border: 5px solid #242424;
+  border-radius: 28px;
+  box-shadow: 0 12px 32px #18131833;
+  transition: transform 0.4s;
+}
+.gallery a:hover img {
+  transform: translateY(-9px);
+}
+h3 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.gallery h3 {
+  margin-top: 15px;
+}
+.gallery p {
+  font-weight: 400;
+  margin-top: 7px;
+}
+.row,
+.job {
+  padding: 20px 0;
+  border-top: var(--line);
+}
+.row strong,
+.job > div:first-child {
+  width: 28%;
+}
+.row div,
+.job > div:last-child {
+  flex: 1;
+}
+.job {
+  align-items: start;
+  padding: 28px 0;
+}
+.job p,
+#about p {
+  margin: 9px 0;
+}
+#cv {
+  margin-top: 16px;
+}
+article {
+  align-items: start;
+  padding: 70px 0;
+  gap: 8%;
+  border-bottom: var(--line);
+}
+article > div {
+  width: 52%;
+}
+article h1 {
+  font-size: clamp(44px, 7vw, 92px);
+  margin-top: 56px;
+}
+article p {
+  margin: 16px 0 28px;
+}
+article h2 {
+  font-size: 26px;
+  margin: 35px 0 0;
+}
+figure {
+  width: 40%;
+  padding: 36px 0;
+}
+figcaption {
+  font-size: 14px;
+  margin: 16px 20px 0;
+}
+@media (max-width: 760px) {
+  body {
+    width: 90%;
+  }
+  header {
+    height: 70px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  nav {
+    gap: 13px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  #language {
+    padding-left: 10px;
+  }
+  .bio,
+  article {
+    display: block;
+  }
+  .bio > div,
+  article > div,
+  figure {
+    width: 100%;
+    margin-top: 25px;
+  }
+  h1 {
+    font-size: 10vw;
+    margin: 16px 0 24px;
+  }
+  .links {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  section,
+  footer,
+  article {
+    padding: 40px 0;
+  }
+  .row,
+  .job {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .row strong {
+    width: auto;
+  }
+  .row div {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .row a {
+    font-size: 14px;
+  }
+  .job > div:first-child {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .job p {
+    margin: 4px 0;
+  }
+}
+@media (max-width: 375px) {
+  header,
+  nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .links {
+    gap: 10px;
+  }
+  .button {
+    padding: 12px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media print {
+  header,
+  #projects,
+  .links,
+  #cv,
+  footer h2 {
+    display: none;
+  }
+  footer .links,
+  footer a:first-child {
+    display: block;
+  }
+  footer a {
+    display: none;
+  }
+  body {
+    font-size: 11pt;
+    background: white;
+    width: 100%;
+  }
+  section,
+  .intro,
+  .job,
+  footer {
+    padding: 8px 0;
+  }
+  h1 {
+    font-size: 32pt;
+    margin: 6px 0;
+  }
+  h2,
+  .bio h2,
+  h3 {
+    font-size: 15pt;
+    margin: 4px 0;
+  }
+  .bio p,
+  #about p {
+    font-size: 11pt;
+  }
+  .job {
+    break-inside: avoid;
+  }
+}

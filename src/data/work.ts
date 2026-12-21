@@ -1,0 +1,151 @@
+export function portfolio(es: boolean) {
+  const t = (en: string, spanish: string) => (es ? spanish : en);
+  const play = "https://play.google.com/store/apps/details?id=";
+  const github = "https://github.com/ricardober93";
+  const featured = [
+    {
+      slug: "kampeon",
+      name: "KAMPEÓN",
+      type: t("Football · Mobile", "Fútbol · Móvil"),
+      line: t(
+        "One place to run an amateur football team.",
+        "Tu equipo de fútbol amateur en un solo lugar.",
+      ),
+      story: t(
+        "A captain needs to know who can play before setting a lineup. I designed the app around the next practice, so captains can invite players, check attendance and manage the squad from their phone.",
+        "Antes de armar la alineación, el capitán necesita saber quién puede jugar. Diseñé la app en torno a la próxima práctica para que pueda convocar jugadores, revisar la asistencia y gestionar la plantilla desde el celular.",
+      ),
+      stack: "React Native · Expo · Hono · Cloudflare D1",
+      href: play + "com.once.app",
+      action: "Google Play",
+      alt: t(
+        "Team dashboard with attendance and next practice",
+        "Panel del equipo con asistencia y próxima práctica",
+      ),
+    },
+    {
+      slug: "vera",
+      name: "VERA",
+      type: t("Property management · Mobile", "Copropiedades · Móvil"),
+      line: t(
+        "Maintenance requests for residential buildings.",
+        "Mantenimiento para conjuntos residenciales.",
+      ),
+      story: t(
+        "When a pipe bursts, a building manager needs a crew quickly. I designed a flow that separates emergencies from scheduled work and lets managers request help, compare quotes and track the job.",
+        "Cuando se rompe una tubería, la administración necesita encontrar una cuadrilla rápidamente. Diseñé un flujo que separa urgencias de trabajos programados y permite solicitar ayuda, comparar cotizaciones y seguir cada servicio.",
+      ),
+      stack: "React Native · Expo · TypeScript",
+      action: t("Closed testing", "Pruebas cerradas"),
+      alt: t(
+        "Design preview with urgent and scheduled jobs",
+        "Vista previa del diseño con urgencias y trabajos programados",
+      ),
+    },
+    {
+      slug: "balota",
+      name: "Balota",
+      type: t("Live bingo · Web", "Bingo en vivo · Web"),
+      line: t(
+        "Follow the draw and check your cards live.",
+        "Sigue el sorteo y revisa tus cartones en vivo.",
+      ),
+      story: t(
+        "It is easy to miss a number when playing several bingo cards. I brought the latest draw, number history and cards together on one screen. The demo uses sample data. No real money is involved.",
+        "Al jugar con varios cartones es fácil perder un número. Reuní la última balota, el historial del sorteo y los cartones en una pantalla. La demo usa datos ficticios y no admite dinero real.",
+      ),
+      stack: "React · Three.js · Vite · Cloudflare Workers",
+      href: "https://bingo.ricardober.world/",
+      action: t("Open demo", "Abrir demo"),
+      alt: t(
+        "Live draw, number history and bingo cards",
+        "Sorteo, historial de balotas y cartones",
+      ),
+    },
+  ];
+  const more = [
+    [
+      "Chumo Patines",
+      t("Urban skating club", "Club de patinaje urbano"),
+      "Google Play",
+      play + "com.skateteam.app",
+    ],
+    [
+      "Recicla+ Escolar",
+      t("Recycling at school", "Reciclaje en colegios"),
+      t("Mobile", "Móvil"),
+    ],
+    [
+      "ES LA TRUE MEN",
+      t("Daily quotes and widgets", "Frases diarias y widgets"),
+      "iOS / Android",
+    ],
+    [
+      "Aureco",
+      t("Home and office cleaning", "Aseo para casas y oficinas"),
+      "Android",
+    ],
+    [
+      "GeoField GIS",
+      t("Field mapping for geologists", "Cartografía de campo para geólogos"),
+      "Android / Windows",
+    ],
+    [
+      "Panels.lat",
+      t("Online reading platform", "Plataforma de lectura en línea"),
+      "GitHub",
+      github + "/lector-novelas-online",
+    ],
+    [
+      "Tingo Tingo Tango",
+      t("Party game on one device", "Juego grupal con un solo dispositivo"),
+      "Demo",
+      "https://tingo-tingo-tango.vercel.app/",
+    ],
+    [
+      "MaderaLab",
+      t("3D furniture designer", "Diseño de muebles en 3D"),
+      "GitHub",
+      github + "/MaderaLab",
+    ],
+  ];
+  const jobs = [
+    [
+      "Cobre",
+      "Senior Software Frontend Engineer",
+      t("May – Dec 2026", "May – Dic 2026"),
+      t(
+        "I built Vue interfaces and backend APIs for B2B payments. I added circuit breakers to keep critical flows usable during service failures.",
+        "Desarrollé interfaces en Vue y APIs para pagos B2B. Incorporé mecanismos de recuperación para mantener los flujos críticos ante fallos externos.",
+      ),
+    ],
+    [
+      "Mercado Libre",
+      "Software Engineer",
+      t("Aug 2023 – May 2026", "Ago 2023 – May 2026"),
+      t(
+        "I built bulk video uploads and batch authorization flows for thousands of concurrent users.",
+        "Implementé la carga masiva de videos y la autorización por lotes para miles de usuarios simultáneos.",
+      ),
+    ],
+    [
+      "Bolsiyo",
+      "Senior Frontend Developer",
+      t("Jan – Aug 2023", "Ene – Ago 2023"),
+      t(
+        "I led the Angular architecture, organized the code by business domain and set engineering standards with the team.",
+        "Lideré la arquitectura en Angular, organicé el código por dominios de negocio y definí estándares con el equipo.",
+      ),
+    ],
+    [
+      "IES",
+      "Frontend Developer",
+      t("Feb 2021 – Dec 2022", "Feb 2021 – Dic 2022"),
+      t(
+        "I led the move from a monolith to modules and optimized server rendering for faster loads and better indexing.",
+        "Lideré la migración de un monolito a módulos y optimicé el renderizado en servidor para mejorar la carga y la indexación.",
+      ),
+    ],
+  ];
+  return { t, featured, more, jobs, github };
+}
