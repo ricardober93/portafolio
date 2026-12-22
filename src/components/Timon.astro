@@ -1,0 +1,251 @@
+---
+import "@fontsource-variable/dm-sans/index.css";
+const { es } = Astro.props;
+const t = (en: string, spanish: string) => (es ? spanish : en);
+const tabs = [
+  t("Schedule", "Agenda"),
+  t("Sales", "Ventas"),
+  t("Reports", "Reportes"),
+];
+const views = [
+  [
+    ["09:00", t("Manicure", "Manicura"), "Ana"],
+    ["11:30", t("Haircut", "Corte"), "Sara"],
+    ["15:00", t("Pedicure", "Pedicura"), "Lina"],
+  ],
+  [
+    ["09:00", t("Manicure", "Manicura"), "$45.000"],
+    ["11:30", t("Haircut", "Corte"), "$60.000"],
+  ],
+  [
+    [t("Appointments", "Citas"), "", "3"],
+    [t("Completed", "Atendidas"), "", "2"],
+    [t("Total sales", "Ventas totales"), "COP", "$105.000"],
+  ],
+];
+---
+
+<!doctype html>
+<html lang={es ? "es" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TIMÓN · {t("Salon management","Gestión de salones de belleza")}</title>
+    <meta
+      name="description"
+      content={t(
+        "Try the salon schedule, sales and daily reports with sample data.",
+        "Explora la agenda, las ventas y los reportes del día con datos de ejemplo.",
+      )}
+    />
+    <link
+      rel="canonical"
+      href={
+        "https://portafolio.ricardober.world" + (es ? "/es" : "") + "/timon/"
+      }
+    />
+  </head>
+  <body>
+    <main>
+      <section>
+        <strong>☸ TIMÓN</strong>
+        <h1>
+          {t("Your business,", "Tu negocio,")}
+          <br />
+          {t("on course.", "con rumbo claro.")}
+        </h1>
+        <p>
+          {t(
+            "Manage bookings, sales and daily totals for your salon in one place.",
+            "Organiza las citas, registra las ventas y revisa el cierre de tu salón en un solo lugar.",
+          )}
+        </p>
+        <a href="#demo">{t("Try the demo", "Explorar demo")} ↓</a>
+      </section>
+      <article id="demo">
+        <nav>
+          <a href={es ? "/es/#projects" : "/#projects"}>
+            ← {t("Portfolio", "Portafolio")}
+          </a>
+          <a href={es ? "/timon/" : "/es/timon/"}>{es ? "EN" : "ES"}</a>
+        </nav>
+        <div class="sample">
+          <small>{t("INTERACTIVE DEMO", "DEMO INTERACTIVA")}</small>
+          <h2>{t("A day at the salon", "Un día en el salón")}</h2>
+          <p>
+            {t(
+              "Switch views to follow three bookings through the day.",
+              "Cambia de vista para seguir las tres citas del día.",
+            )}
+          </p>
+          <div class="tabs">
+            {tabs.map((tab, i) => (
+              <button
+                aria-pressed={i === 0 ? "true" : "false"}
+                aria-controls={"panel" + i}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+          {views.map((rows, i) => (
+            <div id={"panel" + i} hidden={i !== 0}>
+              {rows.map(([a, b, c]) => (
+                <div class="row">
+                  <span>{a}</span>
+                  <b>{b}</b>
+                  <span>{c}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+          <p class="note">
+            {t(
+              "Sample data · Prices in Colombian pesos",
+              "Datos ficticios · Valores en pesos colombianos",
+            )}
+          </p>
+        </div>
+      </article>
+    </main>
+    <script>
+      const tabs = document.querySelectorAll(".tabs button");
+      tabs.forEach((btn) =>
+        btn.addEventListener("click", () =>
+          tabs.forEach((tab) => {
+            const selected = tab === btn;
+            tab.setAttribute("aria-pressed", String(selected));
+            document.getElementById(
+              tab.getAttribute("aria-controls")!,
+            )!.hidden = !selected;
+          }),
+        ),
+      );
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #faf8ef;
+        color: #093d45;
+        font:
+          17px/1.5 "DM Sans Variable",
+          sans-serif;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100svh;
+      }
+      section,
+      article {
+        padding: 4vw 6vw;
+      }
+      section {
+        background: #093d45 url(/work/timon.svg) center bottom/100% auto
+          no-repeat;
+        color: #fff8df;
+        padding-bottom: 40vw;
+      }
+      strong {
+        font-size: 27px;
+        letter-spacing: 0.06em;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+        margin: 6vh 0 20px;
+        font-size: clamp(42px, 5vw, 90px);
+      }
+      h2 {
+        font-size: clamp(31px, 3.4vw, 58px);
+        margin-top: 16px;
+      }
+      p {
+        max-width: 390px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      section a {
+        background: #ffac76;
+        color: #093d45;
+        padding: 14px 25px;
+        border-radius: 40px;
+        display: inline-block;
+        margin-top: 12px;
+      }
+      nav,
+      .tabs,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sample {
+        margin: 15vh auto 0;
+        max-width: 520px;
+      }
+      .tabs {
+        margin: 36px 0 18px;
+        background: #e6ede3;
+        border-radius: 30px;
+        padding: 4px;
+      }
+      button {
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        flex: 1;
+        padding: 11px 0;
+        border-radius: 28px;
+      }
+      button[aria-pressed="true"] {
+        background: #093d45;
+        color: white;
+      }
+      .row {
+        padding: 22px 0;
+        border-bottom: 1px solid #c6d1c9;
+        gap: 12px;
+      }
+      .row b {
+        flex: 1;
+      }
+      small {
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+      .note {
+        font-size: 14px;
+        margin-top: 28px;
+      }
+      @media (max-width: 800px) {
+        main {
+          display: block;
+        }
+        section,
+        article {
+          padding: 32px 6vw;
+        }
+        section {
+          padding-bottom: 80vw;
+        }
+        .sample {
+          margin-top: 60px;
+        }
+        article {
+          min-height: 85svh;
+        }
+        button {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </body>
+</html>

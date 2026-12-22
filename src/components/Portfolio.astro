@@ -22,6 +22,20 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
 <!doctype html>
 <html lang={es ? "es" : "en"}>
   <head>
+    <link
+      rel="canonical"
+      href={"https://portafolio.ricardober.world" + home + suffix}
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href={"https://portafolio.ricardober.world/es/" + suffix}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={"https://portafolio.ricardober.world/" + suffix}
+    />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{item?item.name+' — '+name:name+' — '+role}</title>

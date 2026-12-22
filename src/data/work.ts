@@ -65,6 +65,15 @@ export function portfolio(es: boolean) {
   ];
   const more = [
     [
+      "TIMÓN",
+      t(
+        "Bookings and sales for beauty salons",
+        "Agenda y ventas para salones de belleza",
+      ),
+      "Demo",
+      es ? "/es/timon/" : "/timon/",
+    ],
+    [
       "Chumo Patines",
       t("Urban skating club", "Club de patinaje urbano"),
       "Google Play",

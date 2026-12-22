@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" 
+      class="sea"
+      viewBox="0 0 640 550"
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMax slice"
+    >
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#093d45" />
+          <stop offset=".63" stop-color="#508e89" />
+          <stop offset="1" stop-color="#e8c89c" />
+        </linearGradient>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#ffdf95" />
+          <stop offset="1" stop-color="#ff966b" />
+        </linearGradient>
+        <filter id="grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".65"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H640V550H0Z" />
+      <circle cx="415" cy="260" r="111" fill="url(#sun)" />
+      <path
+        d="M0 245Q94 240 174 299T316 320Q474 271 531 239T640 210V396H0Z"
+        fill="#377775"
+      />
+      <path
+        d="M0 262Q80 263 163 314L280 357Q433 331 518 278L640 250V420H0Z"
+        fill="#205861"
+      />
+      <path
+        d="M0 319Q98 309 202 349T449 343Q552 296 640 298V550H0Z"
+        fill="#6eb2a4"
+      />
+      <path d="M0 366Q154 346 290 389T640 372V550H0Z" fill="#237576" />
+      <g stroke="#103c43" fill="none" stroke-width="3" stroke-linecap="round">
+        <path
+          d="M421 115q10-4 17 5q2-10 15-13M479 139q7-2 12 4q2-7 10-9M382 87q7-3 12 3q2-7 11-10"
+        />
+        <path d="M299 128L313 396" stroke-width="5" />
+      </g>
+      <path d="M300 133L302 156L247 149Z" fill="#fa895d" />
+      <path d="M293 159Q237 287 138 377L304 362Z" fill="#f9f2d9" />
+      <path
+        d="M293 159Q243 295 213 371L138 377Q227 296 293 159"
+        fill="#d7e4cf"
+      />
+      <path d="M312 193Q359 291 429 367L320 361Z" fill="#f9a572" />
+      <path d="M312 193Q359 291 429 367L395 365Z" fill="#e47953" />
+      <path d="M146 395Q282 388 452 382L404 423H184Z" fill="#092f3b" />
+      <path d="M0 407Q82 375 224 415T520 410L640 393V550H0Z" fill="#125059" />
+      <path d="M0 469Q110 509 290 466T640 453V550H0Z" fill="#093d45" />
+      <g stroke="#bce0c4" stroke-linecap="round" stroke-width="3" opacity=".7">
+        <path
+          d="M41 344h86m-31 10h66m300 9h94m-23 9h55M90 436h96m-68 12h31m221-8h91m-29 10h27M241 495h66m-9 12h46"
+        />
+      </g>
+      <path filter="url(#grain)" opacity=".12" d="M0 0H640V550H0Z" />
+    </svg>
