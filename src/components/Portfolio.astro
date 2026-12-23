@@ -171,9 +171,15 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
               TypeScript · React · Vue · Angular · Node.js · React Native ·
               Flutter
             </p>
-            <button class="button" id="cv">
-              {t("Print or save CV", "Imprimir o guardar CV")} ↓
-            </button>
+            <a
+              class="button"
+              id="cv"
+              href="/Ricardo_Bermudez_CV.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              {t("View CV (PDF)", "Ver CV (PDF)")} ↗
+            </a>
           </section>
         </>
       )}
@@ -188,9 +194,6 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
       </div>
     </footer>
     <script>
-      document
-        .querySelector("#cv")
-        ?.addEventListener("click", () => window.print());
       const lang = document.querySelector<HTMLAnchorElement>("#language");
       function sync() {
         if (lang) lang.hash = location.hash;
