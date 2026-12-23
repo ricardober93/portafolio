@@ -38,8 +38,8 @@ export function portfolio(es: boolean) {
       stack: "React Native · Expo · TypeScript",
       action: t("Closed testing", "Pruebas cerradas"),
       alt: t(
-        "Design preview with urgent and scheduled jobs",
-        "Vista previa del diseño con urgencias y trabajos programados",
+        "New urgent maintenance request with available trades",
+        "Nueva urgencia de mantenimiento con oficios disponibles",
       ),
     },
     {
@@ -71,7 +71,7 @@ export function portfolio(es: boolean) {
         "Agenda y ventas para salones de belleza",
       ),
       "Demo",
-      es ? "/es/timon/" : "/timon/",
+      "https://timon.ricardober.world/",
     ],
     [
       "Chumo Patines",
