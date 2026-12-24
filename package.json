@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "verify": "npm run build",
     "astro": "astro"
   },
   "dependencies": {
@@ -14,5 +15,8 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "astro": "^6.1.6",
     "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

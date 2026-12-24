@@ -15,7 +15,52 @@ const intro = t(
 );
 const projects = t("Projects", "Proyectos");
 const experience = t("Experience", "Experiencia");
+const workflowLabel = t("Workflow", "Workflow");
 const contact = t("Contact", "Contacto");
+const workflowDoc =
+  "https://github.com/ricardober93/portafolio/blob/main/docs/agentic-workflow.md";
+const workflowSteps = [
+  {
+    title: t("Spec", "Spec"),
+    text: t(
+      "Problem, acceptance criteria and out-of-scope.",
+      "Problema, criterios de aceptación y fuera de alcance.",
+    ),
+    gate: t("Gate 1 · approve", "Gate 1 · aprobar"),
+  },
+  {
+    title: t("Plan", "Plan"),
+    text: t(
+      "Small tasks, files to touch and verification.",
+      "Tareas pequeñas, archivos a tocar y verificación.",
+    ),
+    gate: t("Gate 2 · approve", "Gate 2 · aprobar"),
+  },
+  {
+    title: t("Implement", "Implementar"),
+    text: t(
+      "Small vertical slices, atomic commits, one branch per feature.",
+      "Slices verticales pequeños, commits atómicos, una rama por feature.",
+    ),
+    gate: t("Agent · build", "Agente · construir"),
+  },
+  {
+    title: t("Verify", "Verificar"),
+    text: t(
+      "Build, tests and visual check on desktop and mobile.",
+      "Build, tests y revisión visual en desktop y mobile.",
+    ),
+    gate: t("npm run verify", "npm run verify"),
+  },
+  {
+    title: t("Review", "Revisar"),
+    text: t(
+      "An independent reviewer audits the diff against the spec.",
+      "Un revisor independiente audita el diff contra la spec.",
+    ),
+    gate: t("Gate 3 · ship", "Gate 3 · publicar"),
+  },
+];
 const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
 ---
 
@@ -49,6 +94,7 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
       <nav>
         <a href={home + "#projects"}>{projects}</a>
         <a href={home + "#experience"}>{experience}</a>
+        <a href={home + "#workflow"}>{workflowLabel}</a>
         <a href={home + "#contact"}>{contact}</a>
       </nav>
       <a
@@ -159,12 +205,43 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
               </div>
             ))}
           </section>
+          <section id="workflow">
+            <h2>{t("Agentic workflow", "Workflow agéntico")}</h2>
+            <p class="workflow-lead">
+              {t(
+                "A short loop I use to ship features solo: clear specs, small slices, automated verification and an independent review.",
+                "Un ciclo corto que uso para entregar features en solitario: specs claras, slices pequeños, verificación automática y una revisión independiente.",
+              )}
+            </p>
+            <ol class="workflow">
+              {workflowSteps.map((step, i) => (
+                <li>
+                  <span class="workflow-num">0{i + 1}</span>
+                  <strong>{step.title}</strong>
+                  <p>{step.text}</p>
+                  <small>{step.gate}</small>
+                </li>
+              ))}
+            </ol>
+            <div class="workflow-loop">
+              <span aria-hidden="true">↺</span>
+              <p>
+                {t(
+                  "Retro after every feature: update AGENTS.md, skills and commands so the workflow improves itself.",
+                  "Retro después de cada feature: actualizar AGENTS.md, skills y comandos para que el workflow mejore solo.",
+                )}
+              </p>
+            </div>
+            <a class="workflow-link" href={workflowDoc} target="_blank" rel="noopener">
+              {t("Read the full workflow on GitHub", "Ver el workflow completo en GitHub")} ↗
+            </a>
+          </section>
           <section id="about">
             <h2>{t("About me", "Sobre mí")}</h2>
             <p>
               {t(
-                "Senior Software Engineer with 5+ years building high-traffic products at Mercado Libre and Cobre. I combine frontend architecture, APIs and AI-assisted workflows to ship reliable, scalable products.",
-                "Ingeniero de Software Senior con más de 5 años construyendo productos de alto tráfico en Mercado Libre y Cobre. Combino arquitectura frontend, APIs y flujos asistidos por IA para entregar productos confiables y escalables.",
+                "Senior Software Engineer with 5+ years building high-traffic products at Mercado Libre and Cobre. I combine frontend architecture, APIs and agentic workflows to ship reliable, scalable products.",
+                "Ingeniero de Software Senior con más de 5 años construyendo productos de alto tráfico en Mercado Libre y Cobre. Combino arquitectura frontend, APIs y flujos agénticos para entregar productos confiables y escalables.",
               )}
             </p>
             <p>
