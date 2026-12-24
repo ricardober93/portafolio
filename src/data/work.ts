@@ -4,6 +4,30 @@ export function portfolio(es: boolean) {
   const github = "https://github.com/ricardober93";
   const featured = [
     {
+      slug: "ladera",
+      name: "LADERA",
+      type: t(
+        "Specialty coffee · E-commerce",
+        "Café de especialidad · E-commerce",
+      ),
+      line: t(
+        "A specialty coffee store with a cart that follows you across devices.",
+        "Una tienda de café de especialidad con un carrito que te sigue en cualquier dispositivo.",
+      ),
+      story: t(
+        "LADERA is a fictional coffee store built as a production-style e-commerce system: six services, an API gateway, PostgreSQL, Redis and RabbitMQ behind a server-rendered storefront. The cart lives in Redis so it follows you across devices and merges when you sign in, and checkout runs as a saga with idempotency, retries and stock compensation. The public demo uses test cards and sample data; no real charges are made.",
+        "LADERA es una tienda ficticia de café construida como un e-commerce de nivel producción: seis servicios, un API gateway, PostgreSQL, Redis y RabbitMQ detrás de un storefront renderizado en servidor. El carrito vive en Redis para seguirte entre dispositivos y se fusiona al iniciar sesión, y el checkout corre como una saga con idempotencia, reintentos y compensación de stock. La demo pública usa tarjetas de prueba y datos ficticios; no hay cobros reales.",
+      ),
+      stack:
+        "Astro · Preact · Hono · TypeScript · PostgreSQL · Redis · RabbitMQ · Docker · OpenTelemetry",
+      href: "https://ladera.ricardober.world/",
+      action: t("Open demo", "Abrir demo"),
+      alt: t(
+        "LADERA storefront home with specialty coffee",
+        "Home de LADERA con café de especialidad",
+      ),
+    },
+    {
       slug: "kampeon",
       name: "KAMPEÓN",
       type: t("Football · Mobile", "Fútbol · Móvil"),

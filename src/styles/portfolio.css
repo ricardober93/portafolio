@@ -146,7 +146,7 @@ article p,
 }
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 64px;
 }
@@ -159,6 +159,9 @@ figure {
 }
 .shot {
   aspect-ratio: 1.05;
+}
+.ladera {
+  background: #e8d5c0;
 }
 .kampeon {
   background: #f1c4ae;
