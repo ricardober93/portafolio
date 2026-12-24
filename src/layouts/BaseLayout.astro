@@ -1,15 +1,31 @@
 ---
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import Seo from '@/components/Seo.astro';
 import { getLocale, localeData } from '@/data/site';
 import '../styles/global.css';
 
 const locale = getLocale(Astro.currentLocale);
 const copy = localeData[locale];
 
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article' | 'profile';
+  image?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
 const {
   title = copy.site.name,
   description = copy.site.description,
+  type = 'website',
+  image,
+  noindex = false,
+  publishedTime,
+  jsonLd,
 } = Astro.props;
 ---
 
@@ -19,8 +35,17 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f7f4" />
     <title>{title}</title>
+    <Seo
+      title={title}
+      description={description}
+      locale={locale}
+      type={type}
+      image={image}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      jsonLd={jsonLd}
+    />
   </head>
   <body>
     <a class="skip-link focus-ring" href="#content">{locale === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>

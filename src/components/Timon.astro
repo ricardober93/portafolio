@@ -1,7 +1,30 @@
 ---
 import "@fontsource-variable/dm-sans/index.css";
+import Seo from "@/components/Seo.astro";
 const { es } = Astro.props;
 const t = (en: string, spanish: string) => (es ? spanish : en);
+const pagePath = (es ? "/es" : "") + "/timon/";
+const pageTitle =
+  "TIMÓN · " + t("Salon management", "Gestión de salones de belleza");
+const pageDescription = t(
+  "Try the salon schedule, sales and daily reports with sample data.",
+  "Explora la agenda, las ventas y los reportes del día con datos de ejemplo.",
+);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "TIMÓN",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description: pageDescription,
+  url: "https://portafolio.ricardober.world" + pagePath,
+  inLanguage: es ? "es" : "en",
+  author: {
+    "@type": "Person",
+    name: "Ricardo Bermúdez",
+    url: "https://portafolio.ricardober.world/",
+  },
+};
 const tabs = [
   t("Schedule", "Agenda"),
   t("Sales", "Ventas"),
@@ -30,19 +53,14 @@ const views = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>TIMÓN · {t("Salon management","Gestión de salones de belleza")}</title>
-    <meta
-      name="description"
-      content={t(
-        "Try the salon schedule, sales and daily reports with sample data.",
-        "Explora la agenda, las ventas y los reportes del día con datos de ejemplo.",
-      )}
-    />
-    <link
-      rel="canonical"
-      href={
-        "https://portafolio.ricardober.world" + (es ? "/es" : "") + "/timon/"
-      }
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <Seo
+      title={pageTitle}
+      description={pageDescription}
+      path={pagePath}
+      locale={es ? "es" : "en"}
+      jsonLd={jsonLd}
     />
   </head>
   <body>

@@ -291,6 +291,90 @@ h3 {
   margin: 0;
   font-size: 14px;
 }
+.workflow-triggers {
+  margin-top: 28px;
+}
+.workflow-triggers__label {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #606158;
+}
+.trigger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.trigger-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.trigger-event {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #f1f0eb;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.trigger-card strong {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.trigger-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.trigger-card small {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: var(--line);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.workflow-triggers__note {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.workflow-hooks {
+  margin-top: 28px;
+}
+.hook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.hook-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.hook-card strong {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.hook-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
 .workflow-link {
   display: inline-block;
   margin-top: 18px;
@@ -382,6 +466,10 @@ figcaption {
   }
   .workflow li {
     min-height: auto;
+  }
+  .trigger-grid,
+  .hook-grid {
+    grid-template-columns: 1fr;
   }
   .row,
   .job {

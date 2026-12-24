@@ -7,7 +7,7 @@ const locale = getLocale(Astro.currentLocale);
 const copy = getLocaleData(locale);
 ---
 
-<BaseLayout title={copy.pages.references.title} description={copy.pages.references.description}>
+<BaseLayout title={copy.pages.references.title} description={copy.pages.references.description} noindex>
   <section class="section">
     <div class="shell">
       <SectionHeading

@@ -6,7 +6,7 @@ const locale = getLocale(Astro.currentLocale);
 const copy = getLocaleData(locale);
 ---
 
-<BaseLayout title={copy.pages.notFound.title} description={copy.pages.notFound.description}>
+<BaseLayout title={copy.pages.notFound.title} description={copy.pages.notFound.description} noindex>
   <section class="section">
     <div class="shell">
       <div class="error-shell">

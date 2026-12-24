@@ -19,11 +19,29 @@ const currentIndex = projects.findIndex((item) => item.slug === project.slug);
 const previousProject =
     projects[(currentIndex - 1 + projects.length) % projects.length];
 const nextProject = projects[(currentIndex + 1) % projects.length];
+const pagePath = (locale === 'es' ? '/es' : '') + `/projects/${project.slug}/`;
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title[locale],
+    description: project.description[locale],
+    url: 'https://portafolio.ricardober.world' + pagePath,
+    inLanguage: locale,
+    genre: project.category[locale],
+    keywords: project.stack.join(', '),
+    dateCreated: project.year,
+    author: {
+        '@type': 'Person',
+        name: 'Ricardo Bermúdez',
+        url: 'https://portafolio.ricardober.world/',
+    },
+};
 ---
 
 <BaseLayout
     title={`${project.title[locale]} | ${copy.site.name}`}
     description={project.description[locale]}
+    jsonLd={jsonLd}
 >
     <section class="section project-hero">
         <div class="shell project-hero__inner">

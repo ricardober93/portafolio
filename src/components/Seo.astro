@@ -1,0 +1,83 @@
+---
+import { getLocale, stripLocalePrefix } from '@/data/site';
+
+type SeoLocale = 'en' | 'es';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  locale?: SeoLocale;
+  type?: 'website' | 'article' | 'profile';
+  image?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const SITE_URL = 'https://portafolio.ricardober.world';
+const SITE_NAME = 'Ricardo Bermúdez';
+const DEFAULT_IMAGE = '/og-image.png';
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  locale = getLocale(Astro.currentLocale) as SeoLocale,
+  type = 'website',
+  image = DEFAULT_IMAGE,
+  noindex = false,
+  publishedTime,
+  jsonLd,
+} = Astro.props;
+
+function withTrailingSlash(value: string) {
+  const normalized = value.startsWith('/') ? value : `/${value}`;
+  if (normalized === '/') return '/';
+  return normalized.endsWith('/') ? normalized : `${normalized}/`;
+}
+
+const currentPath = withTrailingSlash(path);
+const basePath = withTrailingSlash(stripLocalePrefix(currentPath));
+const enPath = basePath;
+const esPath = basePath === '/' ? '/es/' : `/es${basePath}`;
+const canonicalPath = locale === 'es' ? esPath : enPath;
+
+const canonical = new URL(canonicalPath, SITE_URL).toString();
+const enUrl = new URL(enPath, SITE_URL).toString();
+const esUrl = new URL(esPath, SITE_URL).toString();
+const imageUrl = new URL(image, SITE_URL).toString();
+const jsonLdString = jsonLd
+  ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+  : null;
+---
+
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="es" href={esUrl} />
+<link rel="alternate" hreflang="x-default" href={enUrl} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="author" content={SITE_NAME} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#fcfbf8" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE_NAME} — Senior Software Engineer`} />
+<meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+<meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_ES'} />
+{type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{jsonLdString && <script type="application/ld+json" set:html={jsonLdString} />}

@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/dm-sans/index.css";
+import Seo from "@/components/Seo.astro";
 import { portfolio } from "@/data/work";
 import "../styles/portfolio.css";
 const { slug, es } = Astro.props;
@@ -13,6 +14,60 @@ const intro = t(
   "I design and build web and mobile products, from the first sketch to the app store.",
   "Diseño y desarrollo productos web y móviles, desde el primer boceto hasta la publicación.",
 );
+const siteUrl = "https://portafolio.ricardober.world";
+const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
+const pagePath = home + suffix;
+const pageTitle = item ? item.name + " — " + name : name + " — " + role;
+const pageDescription = item?.line ?? intro;
+const personId = siteUrl + "/#person";
+const jsonLd = item
+  ? {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: item.name,
+      description: item.story,
+      url: siteUrl + pagePath,
+      inLanguage: es ? "es" : "en",
+      genre: item.type,
+      keywords: item.stack,
+      author: {
+        "@type": "Person",
+        name: "Ricardo Bermúdez",
+        url: siteUrl + "/",
+      },
+    }
+  : {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": personId,
+          name: "Ricardo Bermúdez",
+          alternateName: "Ricardo Bermudez",
+          url: siteUrl + "/",
+          jobTitle: "Senior Software Engineer",
+          description: intro,
+          sameAs: [linkedin, github],
+          knowsAbout: [
+            "TypeScript",
+            "React",
+            "Astro",
+            "Node.js",
+            "AI agents",
+            "Agentic workflows",
+            "Frontend architecture",
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": siteUrl + "/#website",
+          url: siteUrl + "/",
+          name: name + " — Portfolio",
+          inLanguage: ["en", "es"],
+          publisher: { "@id": personId },
+        },
+      ],
+    };
 const projects = t("Projects", "Proyectos");
 const experience = t("Experience", "Experiencia");
 const workflowLabel = t("Workflow", "Workflow");
@@ -61,30 +116,69 @@ const workflowSteps = [
     gate: t("Gate 3 · ship", "Gate 3 · publicar"),
   },
 ];
-const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
+const workflowTriggers = [
+  {
+    event: "pull_request",
+    title: t("PR opened or updated", "PR abierta o actualizada"),
+    text: t(
+      "A review agent reads the diff with a clean context, comments findings and CI runs npm run verify in parallel.",
+      "Un agente revisor lee el diff con contexto limpio, comenta hallazgos y el CI ejecuta npm run verify en paralelo.",
+    ),
+    detail: "opened · synchronize · reopened · ready_for_review",
+  },
+  {
+    event: "issues",
+    title: t("Issue opened", "Issue creada"),
+    text: t(
+      "A development agent runs spec → plan → implement → verify → review, then opens a PR that triggers the reviewer again.",
+      "Un agente de desarrollo ejecuta spec → plan → implementar → verificar → review y abre una PR que vuelve a disparar al revisor.",
+    ),
+    detail: "spec → plan → implement → verify → review",
+  },
+];
+const workflowHooks = [
+  {
+    name: "SessionStart",
+    title: t("Load context", "Cargar contexto"),
+    text: t(
+      "Reminds the agent to load AGENTS.md, the feature template and the project commands.",
+      "Recuerda al agente cargar AGENTS.md, la plantilla de feature y los comandos del proyecto.",
+    ),
+  },
+  {
+    name: "PostToolUse",
+    title: t("Verify while editing", "Verificar al editar"),
+    text: t(
+      "Runs a quick check or format after edits so the agent fixes issues before moving on.",
+      "Ejecuta un check rápido o formato después de editar para que el agente corrija antes de seguir.",
+    ),
+  },
+  {
+    name: "Stop",
+    title: t("Trigger the retro", "Disparar la retro"),
+    text: t(
+      "Runs npm run verify and suggests updating AGENTS.md, skills, commands or hooks when friction shows up.",
+      "Ejecuta npm run verify y sugiere actualizar AGENTS.md, skills, comandos o hooks cuando aparece fricción.",
+    ),
+  },
+];
 ---
 
 <!doctype html>
 <html lang={es ? "es" : "en"}>
   <head>
-    <link
-      rel="canonical"
-      href={"https://portafolio.ricardober.world" + home + suffix}
-    />
-    <link
-      rel="alternate"
-      hreflang="es"
-      href={"https://portafolio.ricardober.world/es/" + suffix}
-    />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href={"https://portafolio.ricardober.world/" + suffix}
-    />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{item?item.name+' — '+name:name+' — '+role}</title>
-    <meta name="description" content={item?.line ?? intro} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <Seo
+      title={pageTitle}
+      description={pageDescription}
+      path={pagePath}
+      locale={es ? "es" : "en"}
+      type={item ? "article" : "profile"}
+      jsonLd={jsonLd}
+    />
   </head>
   <body>
     <header>
@@ -227,8 +321,49 @@ const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
               <span aria-hidden="true">↺</span>
               <p>
                 {t(
-                  "Retro after every feature: update AGENTS.md, skills and commands so the workflow improves itself.",
-                  "Retro después de cada feature: actualizar AGENTS.md, skills y comandos para que el workflow mejore solo.",
+                  "Retro after every feature: update AGENTS.md, skills, commands and hooks so the workflow improves itself.",
+                  "Retro después de cada feature: actualizar AGENTS.md, skills, comandos y hooks para que el workflow mejore solo.",
+                )}
+              </p>
+            </div>
+            <div class="workflow-triggers">
+              <p class="workflow-triggers__label">
+                {t("GitHub triggers", "Disparadores en GitHub")}
+              </p>
+              <div class="trigger-grid">
+                {workflowTriggers.map((trigger) => (
+                  <article class="trigger-card">
+                    <span class="trigger-event">{trigger.event}</span>
+                    <strong>{trigger.title}</strong>
+                    <p>{trigger.text}</p>
+                    <small>{trigger.detail}</small>
+                  </article>
+                ))}
+              </div>
+              <p class="workflow-triggers__note">
+                {t(
+                  "You can also launch an agent on demand with /oc in an issue or PR comment, or manually with workflow_dispatch.",
+                  "También puedes lanzar un agente a demanda con /oc en un comentario de issue o PR, o manualmente con workflow_dispatch.",
+                )}
+              </p>
+            </div>
+            <div class="workflow-hooks">
+              <p class="workflow-triggers__label">
+                {t("Hooks: self-improving loop", "Hooks: loop de mejora continua")}
+              </p>
+              <div class="hook-grid">
+                {workflowHooks.map((hook) => (
+                  <article class="hook-card">
+                    <span class="trigger-event">{hook.name}</span>
+                    <strong>{hook.title}</strong>
+                    <p>{hook.text}</p>
+                  </article>
+                ))}
+              </div>
+              <p class="workflow-triggers__note">
+                {t(
+                  "Claude Code and Codex hooks run these actions at session start, after edits and at task end, feeding the retro that updates the workflow.",
+                  "Los hooks de Claude Code y Codex ejecutan estas acciones al iniciar sesión, después de editar y al cerrar la tarea, alimentando la retro que actualiza el workflow.",
                 )}
               </p>
             </div>

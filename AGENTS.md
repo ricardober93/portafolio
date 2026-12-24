@@ -12,7 +12,10 @@ Portafolio bilingüe (EN/ES) de Ricardo Bermudez construido con Astro 6 y Preact
 - `src/styles/portfolio.css`: estilos del home y de los casos de estudio.
 - `src/pages/projects/*`: páginas de detalle de proyecto (EN/ES).
 - `src/data/site.ts`, `src/pages/blog/*`, `src/pages/about.astro`, etc.: páginas secundarias con `BaseLayout`.
-- `public/`: assets estáticos (CV, imágenes de proyectos, referencias).
+- `src/components/Seo.astro`: canonical, hreflang, Open Graph, Twitter Card y JSON-LD.
+- `src/pages/sitemap.xml.ts`: sitemap bilingüe generado en build.
+- `public/`: assets estáticos (CV, imágenes de proyectos, referencias, `og-image.png`, `robots.txt`, `favicon.svg`).
+- `scripts/generate-og.swift`: regenera `public/og-image.png` (script en Swift).
 - `docs/agentic-workflow.md`: diseño del workflow agéntico y diagrama Mermaid.
 - `docs/feature-template.md`: plantilla de spec y plan para nuevas features.
 

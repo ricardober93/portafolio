@@ -14,9 +14,32 @@ const copy = getLocaleData(locale);
 const { post } = Astro.props as {
   post: (typeof posts)[number];
 };
+const pagePath =
+  (locale === 'es' ? '/es' : '') + `/blog/${post.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title[locale],
+  description: post.summary[locale],
+  datePublished: post.date,
+  inLanguage: locale,
+  keywords: post.tags.join(', '),
+  mainEntityOfPage: 'https://portafolio.ricardober.world' + pagePath,
+  author: {
+    '@type': 'Person',
+    name: copy.site.name,
+    url: 'https://portafolio.ricardober.world/',
+  },
+};
 ---
 
-<BaseLayout title={`${post.title[locale]} | ${copy.site.name}`} description={post.summary[locale]}>
+<BaseLayout
+  title={`${post.title[locale]} | ${copy.site.name}`}
+  description={post.summary[locale]}
+  type="article"
+  publishedTime={post.date}
+  jsonLd={jsonLd}
+>
   <section class="section article-hero">
     <div class="shell article-grid">
       <div class="article-copy">
