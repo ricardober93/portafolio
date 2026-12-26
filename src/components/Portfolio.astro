@@ -5,7 +5,7 @@ import { portfolio } from "@/data/work";
 import { caseStudies, caseStudiesCopy } from "@/data/case-studies";
 import "../styles/portfolio.css";
 const { slug, es } = Astro.props;
-const { t, featured, apps, more, jobs, github } = portfolio(es);
+const { t, featured, timon, apps, more, jobs, github } = portfolio(es);
 const home = es ? "/es/" : "/";
 const caseLocale = es ? "es" : "en";
 const caseCopy = caseStudiesCopy[caseLocale];
@@ -272,10 +272,10 @@ const workflowHooks = [
               <div class="detail-crop"><img src="/work/kampeon.webp" alt={spotlight.alt}/></div>
             </a>
             <div class="gallery">
-              {featured.filter(p => ['vera', 'balota'].includes(p.slug)).map((p) => (
-                <a href={home + "projects/" + p.slug + "/"}>
+              {[...featured.filter(p => p.slug === 'vera'), timon].map((p) => (
+                <a href={p.slug === 'timon' ? timon.href : home + "projects/" + p.slug + "/"}>
                   <div class={"shot " + p.slug}>
-                    <img src={"/work/" + p.slug + ".webp"} alt={p.alt} />
+                    <img src={"/work/" + p.slug + (p.slug === 'timon' ? '.png' : '.webp')} alt={p.alt} />
                   </div>
                   <h3>
                     {p.name} <span>↗</span>

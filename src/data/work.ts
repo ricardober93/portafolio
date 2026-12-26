@@ -87,6 +87,17 @@ export function portfolio(es: boolean) {
       ),
     },
   ];
+  const timon = {
+    slug: "timon",
+    name: "TIMÓN",
+    href: "https://timon.ricardober.world/",
+    type: t("Beauty salons · Web", "Salones de belleza · Web"),
+    story: t(
+      "I built TIMÓN so salon owners can schedule appointments, record sales and check the daily cash balance in one place.",
+      "Creé TIMÓN para que quienes gestionan un salón de belleza puedan organizar citas, registrar ventas y revisar el cierre de caja en un solo lugar.",
+    ),
+    alt: t("TIMÓN welcome screen with a sailboat", "Pantalla de bienvenida de TIMÓN con un velero"),
+  };
   const apps = [
     [
       "VERA",
@@ -101,7 +112,7 @@ export function portfolio(es: boolean) {
         "Agenda y ventas para salones de belleza",
       ),
       t("Open app", "Abrir app"),
-      "https://timon.ricardober.world/",
+      timon.href,
     ],
     [
       "KAMPEÓN",
@@ -117,6 +128,12 @@ export function portfolio(es: boolean) {
     ],
   ];
   const more = [
+    [
+      "Balota",
+      t("Live bingo and card tracking", "Bingo en vivo y seguimiento de cartones"),
+      t("View project", "Ver proyecto"),
+      es ? "/es/projects/balota/" : "/projects/balota/",
+    ],
     [
       "LADERA",
       t("Specialty coffee store", "Tienda de café de especialidad"),
@@ -209,5 +226,5 @@ export function portfolio(es: boolean) {
       ),
     ],
   ];
-  return { t, featured, apps, more, jobs, github };
+  return { t, featured, timon, apps, more, jobs, github };
 }
