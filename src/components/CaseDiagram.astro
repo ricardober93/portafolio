@@ -1,0 +1,16 @@
+---
+import type { CaseStudyDiagram } from '@/data/case-studies';
+import type { Locale } from '@/data/site';
+interface Props { diagram: CaseStudyDiagram; locale: Locale; title: string }
+const { diagram, locale, title } = Astro.props;
+---
+<figure class="cs-diagram">
+  <a href={diagram.src[locale]} target="_blank" rel="noreferrer">
+    <img src={diagram.src[locale]} alt={diagram.alt[locale]} loading="lazy" width="1200" height="680"/>
+    <span>{locale === 'es' ? 'Ampliar diagrama' : 'Enlarge diagram'} ↗</span>
+  </a>
+  <figcaption>
+    <span class="cs-eyebrow">{title}</span>
+    {diagram.caption[locale]}
+  </figcaption>
+</figure>

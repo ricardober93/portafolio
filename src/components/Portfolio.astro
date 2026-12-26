@@ -10,6 +10,7 @@ const home = es ? "/es/" : "/";
 const caseLocale = es ? "es" : "en";
 const caseCopy = caseStudiesCopy[caseLocale];
 const featuredCases = caseStudies.filter((item) => item.featured);
+const spotlight = featured.find(p => p.slug === 'kampeon')!;
 const item = featured.find((p) => p.slug === slug);
 const suffix = item ? "projects/" + slug + "/" : "";
 const name = "Ricardo Bermúdez";
@@ -227,6 +228,7 @@ const workflowHooks = [
               )}
             </p>
             <p>{item.stack}</p>
+            {item.slug === 'ladera' && <a class="study-link" href={home + 'case-studies/ladera/'}>{caseCopy.explore} →</a>}
             {item.href ? (
               <a class="button" href={item.href}>
                 {item.action} ↗
@@ -242,34 +244,35 @@ const workflowHooks = [
         </article>
       ) : (
         <>
-          <section class="intro">
-            <div class="location">Medellín, Colombia</div>
-            <h1>
-              {name}
-              <span>.</span>
-            </h1>
-            <div class="bio">
-              <h2>
-                Software Engineer
-                <br />
-                &amp; <em>Product Builder</em>
-              </h2>
-              <div>
-                <p>{intro}</p>
-                <div class="links">
-                  <a class="button" href="#contact">
-                    {t("Get in touch", "Hablemos")} ↗
-                  </a>
-                  <a href={github}>GitHub ↗</a>
-                  <a href={linkedin}>LinkedIn ↗</a>
-                </div>
+          <section class="opening">
+            <div>
+              <div class="location">Medellín, Colombia</div>
+              <h1>Ricardo<br /><em>Bermúdez</em><span>.</span></h1>
+              <h2>{role}</h2>
+              <p>{t("I build mobile apps and the systems behind them, from team scheduling to payment orchestration.", "Creo aplicaciones móviles y los sistemas que las hacen funcionar, desde la gestión de equipos hasta la orquestación de pagos.")}</p>
+              <div class="links">
+                <a class="button" href="#projects">{projects} ↓</a>
+                <a href="#case-studies">{t("Case studies", "Casos de estudio")} ↓</a>
               </div>
             </div>
+            <a class="pitch" href={home + "projects/kampeon/"}>
+              <img src="/work/kampeon.webp" alt={spotlight.alt} fetchpriority="high" />
+              <strong>KAMPEÓN ↗</strong>
+            </a>
           </section>
           <section id="projects">
+            <small>01 / {t("Product design & development","Diseño y desarrollo")}</small>
             <h2>{t("Selected work", "Proyectos destacados")}</h2>
+            <a class="lead-product" href={home + "projects/kampeon/"}>
+              <div>
+                <small>{spotlight.type}</small>
+                <h3>{spotlight.name} <span>↗</span></h3>
+                <p>{spotlight.story}</p>
+              </div>
+              <div class="detail-crop"><img src="/work/kampeon.webp" alt={spotlight.alt}/></div>
+            </a>
             <div class="gallery">
-              {featured.map((p) => (
+              {featured.filter(p => ['vera', 'balota'].includes(p.slug)).map((p) => (
                 <a href={home + "projects/" + p.slug + "/"}>
                   <div class={"shot " + p.slug}>
                     <img src={"/work/" + p.slug + ".webp"} alt={p.alt} />
@@ -278,58 +281,36 @@ const workflowHooks = [
                     {p.name} <span>↗</span>
                   </h3>
                   <small>{p.type}</small>
-                  <p>{p.line}</p>
+                  <p>{p.story}</p>
                 </a>
               ))}
             </div>
-            {[
-              { id: "apps", heading: t("Live apps", "Apps en producción"), rows: apps },
-              { id: "more", heading: t("More projects", "Más proyectos"), rows: more },
-            ].map(({ id, heading, rows }) => (
-              <div id={id} role="region" aria-labelledby={id + "-title"}>
-                <h2 id={id + "-title"}>{heading}</h2>
-                {rows.map(([title, desc, label, url]) => (
-                  <div class="row">
-                    <strong>{title}</strong>
-                    <div>{desc}</div>
-                    {url ? (
-                      <a href={url} aria-label={label + " · " + title}>
-                        {label} <span aria-hidden="true">{url.startsWith("/") ? "→" : "↗"}</span>
-                      </a>
-                    ) : <small>{label}</small>}
-                  </div>
-                ))}
-              </div>
-            ))}
           </section>
           {featuredCases.length > 0 && (
             <section id="case-studies">
-              <h2>{caseCopy.homeTitle}</h2>
-              <p class="case-home-lead">{caseCopy.homeLead}</p>
+              <small>02 / {t('Architecture','Arquitectura')}</small>
+              <h2>{caseCopy.indexTitle}</h2>
+
               <div class="case-home-grid">
                 {featuredCases.map((item) => (
                   <a
                     class="case-home-card"
                     href={home + "case-studies/" + item.slug + "/"}
                   >
-                    {item.image && (
-                      <div class="case-home-media">
+                    {item.diagram && (
+                      <picture class="case-home-media">
+                        <source media="(max-width: 1000px)" srcset={"/case-studies/" + item.slug + (es ? "-mini-es.svg" : "-mini.svg")} />
                         <img
-                          src={item.image.src}
-                          alt={item.image.alt[caseLocale]}
+                          src={item.diagram.src[caseLocale]}
+                          alt={item.diagram.alt[caseLocale]}
                         />
-                      </div>
+                      </picture>
                     )}
                     <span class="case-home-company">{item.company}</span>
                     <h3>
-                      {item.title[caseLocale]} <span>↗</span>
+                      {item.question[caseLocale]} <span>↗</span>
                     </h3>
                     <p>{item.summary[caseLocale]}</p>
-                    <div class="case-home-tags">
-                      {item.categories.map((category) => (
-                        <small>{caseCopy.categories[category]}</small>
-                      ))}
-                    </div>
                     <strong class="case-home-action">
                       {caseCopy.explore} ↗
                     </strong>
@@ -341,6 +322,27 @@ const workflowHooks = [
               </a>
             </section>
           )}
+          <section class="catalog">
+            {[
+              { id: "apps", heading: t("Live apps", "Apps en producción"), rows: apps },
+              { id: "more", heading: t("More projects", "Más proyectos"), rows: more },
+            ].map(({ id, heading, rows }) => (
+              <div id={id} role="region" aria-labelledby={id + "-title"}>
+                <h2 id={id + "-title"}>{heading}</h2>
+                {rows.map(([title, desc, label, url]) => (
+                  <div class="row">
+                    <strong>{title === 'Nexo' ? <a href={home + 'case-studies/nexo/'}>Nexo →</a> : title}</strong>
+                    <div>{desc}</div>
+                    {url ? (
+                      <a href={url} aria-label={label + " · " + title}>
+                        {label} <span aria-hidden="true">{url.startsWith("/") ? "→" : "↗"}</span>
+                      </a>
+                    ) : <small>{label}</small>}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </section>
           <section id="experience">
             <h2>{experience}</h2>
             {jobs.map(([company, position, date, summary]) => (
@@ -463,6 +465,7 @@ const workflowHooks = [
       <h2>{t("Let’s work together", "Trabajemos juntos")}</h2>
       <div class="links">
         <a href="mailto:ribermudezt@gmail.com">ribermudezt@gmail.com ↗</a>
+        <a href={home + "#workflow"}>{t("How I work","Cómo trabajo")} ↑</a>
         <a href={linkedin}>LinkedIn ↗</a>
         <a href={github}>GitHub ↗</a>
         <a href="https://wa.me/573145063381">WhatsApp ↗</a>

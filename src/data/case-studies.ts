@@ -68,6 +68,9 @@ export type CaseStudy = {
   featured?: boolean;
   image?: CaseStudyImage;
   diagram?: CaseStudyDiagram;
+  sequence?: CaseStudyDiagram;
+  question: LocalizedText;
+  evidence: LocalizedText;
   contribution: LocalizedText;
   outcomes: LocalizedText;
   sections: CaseStudySection[];
@@ -199,17 +202,147 @@ const laderaSections = sectionsFor({
   },
 });
 
+const source = 'https://github.com/ricardober93/nexo/blob/7736654fd60759acdea8841573e1aa2aa5041e67/';
+const nexo: CaseStudy = {
+  slug: 'nexo',
+  company: 'Nexo',
+  title: { en: 'Orchestrating payments across providers', es: 'Orquestación de pagos entre proveedores' },
+  question: {
+    en: 'What if a payment is approved but the response never arrives?',
+    es: '¿Qué pasa si se aprueba un pago y se pierde la respuesta?',
+  },
+  summary: {
+    en: 'A Go engine routes simulated payments across three providers and recovers uncertain authorizations.',
+    es: 'Un motor en Go distribuye pagos simulados entre tres proveedores y recupera autorizaciones con resultado incierto.',
+  },
+  evidence: {
+    en: 'Integration tests cover competing workers and a single ledger entry after capture recovery.',
+    es: 'Las pruebas de integración contemplan dos procesos de recuperación en paralelo y un único asiento al recuperar una captura.',
+  },
+  categories: ['architecture', 'reliability'],
+  year: '2026',
+  role: { en: 'Software engineer', es: 'Ingeniero de software' },
+  period: { en: '2026', es: '2026' },
+  stack: ['Go', 'Chi', 'PostgreSQL', 'pgx', 'sqlc', 'OpenAPI', 'React', 'Docker Compose'],
+  featured: true,
+  diagram: {
+    src: { en: '/case-studies/nexo.svg', es: '/case-studies/nexo-es.svg' },
+    alt: {
+      en: 'The Go API and recovery worker share payment logic, PostgreSQL and adapters for three simulators.',
+      es: 'La API en Go y el proceso de recuperación comparten lógica de pagos, PostgreSQL y adaptadores para tres simuladores.',
+    },
+    caption: {
+      en: 'Ports isolate the payment rules from HTTP and PostgreSQL. The API and worker run separately.',
+      es: 'Los puertos separan las reglas de pago de HTTP y PostgreSQL. La API y el proceso de recuperación se ejecutan por separado.',
+    },
+  },
+  sequence: {
+    src: { en: '/case-studies/nexo-flow.svg', es: '/case-studies/nexo-flow-es.svg' },
+    alt: {
+      en: 'Authorization branches into a known result, a failure with no effect or an unknown result requiring a status query.',
+      es: 'La autorización puede tener un resultado conocido, un fallo sin efecto o un resultado incierto que requiere consultar el estado.',
+    },
+    caption: {
+      en: 'Only a confirmed no-effect error permits switching to another eligible provider.',
+      es: 'Solo se puede cambiar a otro proveedor elegible si el error confirma que el intento no tuvo efecto.',
+    },
+  },
+  contribution: {
+    en: 'I separated the payment lifecycle from provider selection and external calls.',
+    es: 'Separé el ciclo de vida del pago de la selección del proveedor y de las llamadas externas.',
+  },
+  outcomes: {
+    en: 'An operator can trace the original attempt even when its HTTP request times out.',
+    es: 'El operador puede rastrear el intento original aunque la petición HTTP agote su tiempo de espera.',
+  },
+  sections: sectionsFor({
+    overview: {
+      en: 'A merchant submits an order. The provider approves it, but the connection drops. Nexo keeps the original attempt and asks the same provider what happened. All payments are simulated. No money changes hands.',
+      es: 'Un comercio envía una orden. El proveedor la aprueba y se corta la conexión. Nexo conserva el intento original y consulta al mismo proveedor para saber qué ocurrió. Todos los pagos son simulados y no se mueve dinero real.',
+    },
+    'business-context': {
+      en: 'The merchant wants to fulfill the order quickly. An immediate retry could authorize it twice, while marking it as declined could discard a valid sale. The operator needs a way to distinguish these cases.',
+      es: 'El comercio quiere despachar el pedido cuanto antes. Reintentar de inmediato podría autorizarlo dos veces y marcarlo como rechazado podría descartar una venta válida. El operador necesita distinguir ambos escenarios.',
+    },
+    'engineering-challenge': {
+      en: 'PostgreSQL can commit a local transaction. It cannot atomically commit a provider response. A crash between the external approval and the local update leaves a gap that survives a restart.',
+      es: 'PostgreSQL puede confirmar una transacción local. La autorización externa queda fuera de esa transacción. Si la API se cae después de recibir la aprobación y antes de guardarla, el reinicio no resuelve la incertidumbre.',
+    },
+    'my-contribution': {
+      en: 'I modeled each authorization as a sequence of attempts. Each records the selected provider and supplies its own stable key for external requests.',
+      es: 'Modelé cada autorización como una secuencia de intentos. Cada intento registra el proveedor elegido y aporta una clave estable para sus peticiones externas.',
+    },
+    'technical-constraints': {
+      en: 'Requests are scoped to a tenant. Clients can repeat requests and workers can overlap. The provider call must run outside the database transaction so a slow network does not hold the transaction open.',
+      es: 'Cada solicitud pertenece a una organización. Los clientes pueden repetir peticiones y varios procesos pueden coincidir. La llamada al proveedor se hace fuera de la transacción para que una red lenta no la mantenga abierta.',
+    },
+    architecture: {
+      en: 'Nexo is a modular monolith in Go. Each module exposes ports and uses adapters. Chi handles HTTP, PostgreSQL persists attempts and idempotency records, and a worker recovers unfinished operations. Docker Compose runs Alpha, Beta and Gamma as independent simulators.',
+      es: 'Nexo es un monolito modular en Go. Cada módulo expone puertos y utiliza adaptadores. Chi recibe las peticiones HTTP, PostgreSQL conserva intentos y registros de idempotencia y un proceso en segundo plano recupera operaciones pendientes. Docker Compose ejecuta tres simuladores independientes.',
+    },
+    alternatives: {
+      en: 'A useful comparison is blind failover. Sending every timed-out request to the next provider shortens some waits, but the second provider cannot tell whether the first already approved it.',
+      es: 'Una alternativa sería enviar toda solicitud que exceda el tiempo de espera al siguiente proveedor. Esto acortaría algunas esperas, pero el segundo proveedor desconoce si el primero ya aprobó el pago.',
+    },
+    'trade-offs': {
+      en: 'Keeping an UNKNOWN state delays a final answer. It also gives the worker time to check the original operation. A temporary lease limits concurrent recovery work and lets another worker resume after expiration.',
+      es: 'Mantener el estado UNKNOWN retrasa la respuesta definitiva y da tiempo para consultar la operación original. Una reserva temporal limita el trabajo concurrente y permite que otro proceso retome la tarea al vencer el plazo.',
+    },
+    implementation: {
+      en: 'Creation and authorization use separate idempotency keys. Risk evaluation can stop authorization before routing. Otherwise the router ranks eligible providers. Nexo records the attempt, calls the selected provider and saves the outcome. Capture follows the provider that authorized the payment.',
+      es: 'La creación y la autorización usan claves de idempotencia distintas. La evaluación de riesgo puede detener el flujo antes del enrutamiento. Si continúa, el motor ordena los proveedores elegibles, registra el intento, llama al elegido y guarda el resultado. La captura usa el proveedor que autorizó el pago.',
+    },
+    validation: {
+      en: 'The integration suite simulates a crash after the provider replies, two workers competing for one recovery and a provider that cannot find the operation. The assertions check charge counts, final states and ledger entries.',
+      es: 'Las pruebas de integración simulan una caída tras la respuesta del proveedor, dos procesos que intentan recuperar la misma operación y un proveedor que no encuentra el intento. Comprueban el número de cargos, los estados finales y los asientos contables.',
+    },
+    impact: {
+      en: 'A confirmed approval can be recovered without a second authorization. If the provider still cannot establish the outcome, the operation remains pending for a later check. These scenarios describe simulator behavior. Production throughput and financial compliance are outside the scope of the project.',
+      es: 'Una aprobación confirmada se puede recuperar sin una segunda autorización. Si persiste la incertidumbre, la operación queda pendiente para otra consulta. Estos escenarios corresponden al simulador. El rendimiento en producción y el cumplimiento financiero quedan fuera del alcance del proyecto.',
+    },
+    'lessons-learned': {
+      en: 'The most useful failure test starts just after the provider has acted. Stopping the API there exposes whether the next process has enough information to finish safely.',
+      es: 'La prueba de fallo más reveladora empieza justo después de que el proveedor actúa. Detener la API en ese punto permite saber si el siguiente proceso tiene información suficiente para terminar la operación.',
+    },
+    'related-architecture': {
+      en: 'LADERA coordinates stock and payment across services. Nexo focuses on one boundary within that problem, where a local payment record must agree with a remote provider.',
+      es: 'LADERA coordina inventario y pagos entre servicios. Nexo profundiza en una parte de ese problema, la conciliación del registro local de pago con el estado del proveedor externo.',
+    },
+  }),
+  metrics: [],
+  links: [
+    { label: { en: 'Repository', es: 'Repositorio' }, href: 'https://github.com/ricardober93/nexo' },
+    { label: { en: 'Architecture', es: 'Arquitectura' }, href: source + 'docs/adr/0001-monolito-modular-hexagonal.md' },
+    { label: { en: 'Authorization', es: 'Autorización' }, href: source + 'internal/payments/application/payment_service.go#L266-L430' },
+    { label: { en: 'Recovery', es: 'Recuperación' }, href: source + 'internal/payments/application/recovery.go#L158-L245' },
+    { label: { en: 'Tests', es: 'Pruebas' }, href: source + 'tests/integration/recovery_unknown_test.go' },
+  ],
+  relatedPatterns: [
+    { name: 'Idempotency-Key', description: { en: 'Identifies repeated requests for the same operation.', es: 'Identifica solicitudes repetidas de una misma operación.' } },
+    { name: 'UNKNOWN', description: { en: 'Preserves an unresolved outcome until the provider supplies evidence.', es: 'Mantiene abierto el resultado hasta obtener evidencia del proveedor.' } },
+  ],
+  relatedSlugs: ['ladera'],
+};
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'ladera',
+    question: {
+      en: 'How do you release reserved stock when payment fails?',
+      es: '¿Cómo liberar el inventario reservado si falla el pago?',
+    },
+    evidence: {
+      en: 'The case documents checkout compensation and local k6 tests, including the limits of adding replicas.',
+      es: 'El caso documenta la compensación de pedidos y las pruebas locales con k6, incluidos los límites de añadir réplicas.',
+    },
     company: 'LADERA',
     title: {
       en: 'Event-driven commerce platform',
       es: 'Plataforma de e-commerce orientada a eventos',
     },
     summary: {
-      en: 'Six microservices, saga checkout, transactional outbox and reproducible load tests with honest limits.',
-      es: 'Seis microservicios, checkout con saga, transactional outbox y pruebas de carga reproducibles con límites explícitos.',
+      en: 'Six services coordinate orders, inventory and payments through a saga and a transactional outbox.',
+      es: 'Seis servicios coordinan pedidos, inventario y pagos mediante una saga y una bandeja de salida transaccional.',
     },
     categories: ['scalability', 'architecture', 'infrastructure', 'reliability'],
     year: '2026',
@@ -380,14 +513,15 @@ export const caseStudies: CaseStudy[] = [
         },
       },
     ],
-    relatedSlugs: [],
+    relatedSlugs: ['nexo'],
   },
+  nexo,
 ];
 
 export const caseStudiesCopy: Record<Locale, CaseStudiesCopy> = {
   en: {
-    eyebrow: '01 / Engineering Case Studies',
-    homeEyebrow: '01 / Engineering Case Studies',
+    eyebrow: 'Engineering Case Studies',
+    homeEyebrow: 'Engineering Case Studies',
     homeTitle: 'Real problems. Engineering decisions.',
     homeLead:
       'A selection of technical challenges, architectural decisions and solutions built throughout my career.',
@@ -432,8 +566,8 @@ export const caseStudiesCopy: Record<Locale, CaseStudiesCopy> = {
     ) as Record<CaseStudySectionId, string>,
   },
   es: {
-    eyebrow: '01 / Casos de estudio de ingeniería',
-    homeEyebrow: '01 / Casos de estudio de ingeniería',
+    eyebrow: 'Casos de estudio de ingeniería',
+    homeEyebrow: 'Casos de estudio de ingeniería',
     homeTitle: 'Problemas reales. Decisiones de ingeniería.',
     homeLead:
       'Una selección de retos técnicos, decisiones arquitectónicas y soluciones construidas durante mi trayectoria.',

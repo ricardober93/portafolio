@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img">
+<title>Nexo · Arquitectura</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff9966"/></marker></defs>
+<rect width="1200" height="680" fill="#20221f"/>
+<g font-family="Arial,sans-serif" fill="#fcfbf8">
+<text x="54" y="72" font-size="44" font-weight="bold">Nexo<tspan fill="#ff9966">.</tspan></text>
+<text x="1146" y="68" font-size="25" text-anchor="end">Arquitectura   /   01</text>
+<path d="M54 104H1146" stroke="#606158"/><rect x="54" y="140" width="475" height="116" fill="#323530" stroke="#73786f" rx="15"/>
+<g text-anchor="middle" fill="#fcfbf8"><text x="291" y="191" font-size="27" font-weight="bold">API · Go / Chi</text>
+<text x="291" y="227" font-size="21">Solicitudes del comercio</text></g><rect x="671" y="140" width="475" height="116" fill="#323530" stroke="#73786f" rx="15"/>
+<g text-anchor="middle" fill="#fcfbf8"><text x="908" y="191" font-size="27" font-weight="bold">Recuperación</text>
+<text x="908" y="227" font-size="21">Operaciones pendientes</text></g><path d="M291 256V317" fill="none" stroke="#ff9966" stroke-width="3" marker-end="url(#tip)"/><path d="M908 256V317" fill="none" stroke="#ff9966" stroke-width="3" marker-end="url(#tip)"/><rect x="54" y="323" width="1092" height="116" fill="#ffab7a" stroke="#ffab7a" rx="15"/>
+<g text-anchor="middle" fill="#20221f"><text x="600" y="374" font-size="27" font-weight="bold">Orquestación de pagos</text>
+<text x="600" y="410" font-size="21">Idempotencia   /   Riesgo   /   Enrutamiento   /   Liquidación</text></g><path d="M291 439V500" fill="none" stroke="#ff9966" stroke-width="3" marker-end="url(#tip)"/><path d="M908 439V500" fill="none" stroke="#ff9966" stroke-width="3" marker-end="url(#tip)"/><rect x="54" y="506" width="475" height="116" fill="#323530" stroke="#73786f" rx="15"/>
+<g text-anchor="middle" fill="#fcfbf8"><text x="291" y="557" font-size="27" font-weight="bold">PostgreSQL</text>
+<text x="291" y="593" font-size="21">Pagos · intentos · libro contable</text></g><rect x="671" y="506" width="475" height="116" fill="#323530" stroke="#73786f" rx="15"/>
+<g text-anchor="middle" fill="#fcfbf8"><text x="908" y="557" font-size="27" font-weight="bold">Simuladores de proveedores</text>
+<text x="908" y="593" font-size="21">alpha-pay · beta-pay · gamma-pay</text></g></g></svg>

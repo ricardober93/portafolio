@@ -82,7 +82,7 @@ export default function CaseStudiesGrid({
 
       <div class="case-grid">
         {visibleCases.map((item) => (
-          <article class="case-card">
+          <article key={item.slug} class="case-card">
             <a class="case-card__link" href={item.href}>
               {item.image && (
                 <div class="case-card__media">

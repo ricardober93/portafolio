@@ -16,11 +16,11 @@ const href = localizeHref(locale, `/case-studies/${caseStudy.slug}`);
 
 <article class="case-card">
   <a class="case-card__link" href={href}>
-    {caseStudy.image && (
+    {caseStudy.diagram && (
       <div class="case-card__media">
         <img
-          src={caseStudy.image.src}
-          alt={caseStudy.image.alt[locale]}
+          src={"/case-studies/" + caseStudy.slug + (locale === "es" ? "-mini-es.svg" : "-mini.svg")}
+          alt={caseStudy.diagram.alt[locale]}
           loading="lazy"
           width="640"
           height="400"
@@ -34,7 +34,7 @@ const href = localizeHref(locale, `/case-studies/${caseStudy.slug}`);
         <span class="case-card__year">{caseStudy.year}</span>
       </div>
 
-      <h3>{caseStudy.title[locale]}</h3>
+      <h3>{caseStudy.question[locale]}</h3>
       <p class="case-card__summary">{caseStudy.summary[locale]}</p>
 
       <ul class="case-card__tags" aria-label={copy.meta.categories}>

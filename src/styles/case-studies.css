@@ -698,3 +698,31 @@ footer h2 {
     gap: 8px 20px;
   }
 }
+
+.cs-title {font-size:clamp(2rem,5vw,4.7rem);max-width:22ch;line-height:1.04}
+.cs-hero__copy .cs-title {font-size:clamp(1.85rem,4vw,3.7rem)}
+.cs-hero__grid {align-items:start}
+.brief {margin:0;max-width:54ch}
+.brief dt,.jump,.cs-diagram a span {color:var(--accent);font-weight:650}
+.brief dd {margin:4px 0 14px;color:#454741;line-height:1.5}
+.contents {margin-top:36px;padding:20px 0;border-block:var(--line)}
+.contents summary {cursor:pointer;font-size:20px;font-weight:600}
+.contents ol {columns:2;line-height:2;padding-left:28px}
+.contents li {break-inside:avoid}
+.cs-block {scroll-margin-top:12px}
+.cs-diagram a {cursor:zoom-in;display:grid;gap:8px;font-size:14px}
+.case-card__media {aspect-ratio:1200/680;background:#fff}
+.case-card__media img {object-fit:contain;object-position:center}
+.case-card {padding:0;background:transparent;border:none}
+.case-card__body {padding-inline:0}
+:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:640px){.contents ol {columns:1}}
+@media(prefers-reduced-motion:reduce){* {transition:none!important}}
+@media(max-width:640px) {
+  header nav {justify-content:space-between;gap:6px}
+  header nav a[href$="#workflow"] {display:none}
+  header nav a {padding-block:6px}
+}
+@media(max-width:355px) {
+  header nav {font-size:11px;letter-spacing:-.03em}
+}

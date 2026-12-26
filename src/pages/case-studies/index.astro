@@ -17,14 +17,16 @@ const gridCases = published.map((item) => ({
   slug: item.slug,
   company: item.company,
   year: item.year,
-  title: item.title[locale],
+  title: item.question[locale],
   summary: item.summary[locale],
   categories: item.categories.map((key) => ({
     key,
     label: copy.categories[key],
   })),
   href: localizeHref(locale, `/case-studies/${item.slug}`),
-  image: item.image
+  image: item.diagram
+    ? { src: "/case-studies/" + item.slug + (locale === "es" ? "-mini-es.svg" : "-mini.svg"), alt: item.diagram.alt[locale] }
+    : item.image
     ? { src: item.image.src, alt: item.image.alt[locale] }
     : undefined,
 }));

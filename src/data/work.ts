@@ -118,6 +118,12 @@ export function portfolio(es: boolean) {
   ];
   const more = [
     [
+      "LADERA",
+      t("Specialty coffee store", "Tienda de café de especialidad"),
+      t("View project", "Ver proyecto"),
+      es ? "/es/projects/ladera/" : "/projects/ladera/",
+    ],
+    [
       "Nexo",
       t(
         "Simulated payment orchestration with Go and PostgreSQL",
