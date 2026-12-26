@@ -94,7 +94,7 @@ export function portfolio(es: boolean) {
         "Bookings and sales for beauty salons",
         "Agenda y ventas para salones de belleza",
       ),
-      "Demo",
+      t("Open app", "Abrir app"),
       "https://timon.ricardober.world/",
     ],
     [

@@ -10,7 +10,6 @@ const staticPaths = [
   '/contact/',
   '/projects/',
   '/blog/',
-  '/timon/',
 ];
 const projectPaths = projects.map((project) => `/projects/${project.slug}/`);
 const featuredPaths = portfolio(false).featured.map(
