@@ -4,7 +4,7 @@ import Seo from "@/components/Seo.astro";
 import { portfolio } from "@/data/work";
 import "../styles/portfolio.css";
 const { slug, es } = Astro.props;
-const { t, featured, more, jobs, github } = portfolio(es);
+const { t, featured, apps, more, jobs, github } = portfolio(es);
 const home = es ? "/es/" : "/";
 const item = featured.find((p) => p.slug === slug);
 const suffix = item ? "projects/" + slug + "/" : "";
@@ -275,12 +275,23 @@ const workflowHooks = [
                 </a>
               ))}
             </div>
-            <h2>{t("More projects", "Más proyectos")}</h2>
-            {more.map(([title, desc, label, url]) => (
-              <div class="row">
-                <strong>{title}</strong>
-                <div>{desc}</div>
-                {url ? <a href={url}>{label} ↗</a> : <small>{label}</small>}
+            {[
+              { id: "apps", heading: t("Live apps", "Apps en producción"), rows: apps },
+              { id: "more", heading: t("More projects", "Más proyectos"), rows: more },
+            ].map(({ id, heading, rows }) => (
+              <div id={id} role="region" aria-labelledby={id + "-title"}>
+                <h2 id={id + "-title"}>{heading}</h2>
+                {rows.map(([title, desc, label, url]) => (
+                  <div class="row">
+                    <strong>{title}</strong>
+                    <div>{desc}</div>
+                    {url ? (
+                      <a href={url} aria-label={label + " · " + title}>
+                        {label} <span aria-hidden="true">{url.startsWith("/") ? "→" : "↗"}</span>
+                      </a>
+                    ) : <small>{label}</small>}
+                  </div>
+                ))}
               </div>
             ))}
           </section>

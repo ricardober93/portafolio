@@ -47,6 +47,7 @@ header {
   font-weight: 850;
 }
 nav {
+  flex-wrap: wrap;
   margin-left: auto;
   gap: 34px;
 }
@@ -149,6 +150,10 @@ article p,
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 64px;
+}
+#apps {
+  margin-bottom: 64px;
+  scroll-margin-top: 32px;
 }
 .shot,
 figure {

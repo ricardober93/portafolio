@@ -87,7 +87,13 @@ export function portfolio(es: boolean) {
       ),
     },
   ];
-  const more = [
+  const apps = [
+    [
+      "VERA",
+      t("Maintenance for residential buildings", "Mantenimiento de conjuntos residenciales"),
+      t("View project", "Ver proyecto"),
+      es ? "/es/projects/vera/" : "/projects/vera/",
+    ],
     [
       "TIMÓN",
       t(
@@ -98,10 +104,27 @@ export function portfolio(es: boolean) {
       "https://timon.ricardober.world/",
     ],
     [
+      "KAMPEÓN",
+      t("Amateur football team management", "Gestión de equipos de fútbol amateur"),
+      "Google Play",
+      play + "com.once.app",
+    ],
+    [
       "Chumo Patines",
       t("Urban skating club", "Club de patinaje urbano"),
       "Google Play",
       play + "com.skateteam.app",
+    ],
+  ];
+  const more = [
+    [
+      "Nexo",
+      t(
+        "Simulated payment orchestration with Go and PostgreSQL",
+        "Orquestador de pagos simulados con Go y PostgreSQL",
+      ),
+      "GitHub",
+      github + "/nexo",
     ],
     [
       "Recicla+ Escolar",
@@ -180,5 +203,5 @@ export function portfolio(es: boolean) {
       ),
     ],
   ];
-  return { t, featured, more, jobs, github };
+  return { t, featured, apps, more, jobs, github };
 }
