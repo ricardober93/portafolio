@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitectura de LADERA</title>
+  <desc id="desc">Tienda, puerta de enlace y seis servicios con PostgreSQL, Redis y RabbitMQ.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f7f4; }
+      .box { fill: #ffffff; stroke: #101010; stroke-width: 1.5; }
+      .box-dark { fill: #101010; }
+      .label { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #101010; }
+      .label-light { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .small { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; fill: #5b5b5b; letter-spacing: 0.04em; }
+      .small-light { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; fill: #d7d7d2; letter-spacing: 0.04em; }
+      .line { stroke: #101010; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke: #b74724; stroke-width: 1.5; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow-accent); }
+      .tag { fill: #f7f7f4; stroke: #deded8; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#101010" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b74724" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="680" />
+
+  <text x="48" y="52" class="small">LADERA / ARQUITECTURA DEL SISTEMA</text>
+
+  <!-- Tienda -->
+  <rect class="box-dark" x="48" y="84" width="300" height="92" />
+  <text x="68" y="118" class="label-light">Tienda</text>
+  <text x="68" y="140" class="small-light">Astro SSR + islas de Preact</text>
+  <text x="68" y="158" class="small-light">proxy /api/* · backoffice /admin</text>
+
+  <!-- Gateway -->
+  <rect class="box" x="430" y="84" width="330" height="92" />
+  <text x="450" y="118" class="label">API Gateway (Hono)</text>
+  <text x="450" y="140" class="small">JWT · identidad · límites</text>
+  <text x="450" y="158" class="small">tiempos de espera · rutas · ID</text>
+
+  <path class="line" d="M 348 130 L 424 130" />
+
+  <!-- Services -->
+  <text x="48" y="238" class="small">SERVICIOS</text>
+  <g>
+    <rect class="box" x="48" y="256" width="164" height="76" />
+    <text x="66" y="286" class="label">user</text>
+    <text x="66" y="306" class="small">acceso · perfiles</text>
+
+    <rect class="box" x="230" y="256" width="164" height="76" />
+    <text x="248" y="286" class="label">catalog</text>
+    <text x="248" y="306" class="small">productos · stock</text>
+
+    <rect class="box" x="412" y="256" width="164" height="76" />
+    <text x="430" y="286" class="label">cart</text>
+    <text x="430" y="306" class="small">hashes · unión</text>
+
+    <rect class="box" x="594" y="256" width="164" height="76" />
+    <text x="612" y="286" class="label">order</text>
+    <text x="612" y="306" class="small">saga · outbox</text>
+
+    <rect class="box" x="776" y="256" width="164" height="76" />
+    <text x="794" y="286" class="label">payment</text>
+    <text x="794" y="306" class="small">tokenizar · pagar</text>
+
+    <rect class="box" x="958" y="256" width="194" height="76" />
+    <text x="976" y="286" class="label">notification</text>
+    <text x="976" y="306" class="small">plantillas · SMTP</text>
+  </g>
+
+  <path class="line" d="M 595 178 L 595 226" />
+  <path class="line" d="M 548 226 L 1070 226" />
+  <path class="line" d="M 130 228 L 130 252" />
+  <path class="line" d="M 312 228 L 312 252" />
+  <path class="line" d="M 494 228 L 494 252" />
+  <path class="line" d="M 676 228 L 676 252" />
+  <path class="line" d="M 858 228 L 858 252" />
+  <path class="line" d="M 1055 228 L 1055 252" />
+
+  <!-- Data stores -->
+  <text x="48" y="408" class="small">ALMACENAMIENTO</text>
+  <rect class="box" x="48" y="428" width="470" height="92" />
+  <text x="68" y="462" class="label">PostgreSQL</text>
+  <text x="68" y="484" class="small">user_db · catalog_db · order_db · payment_db · notification_db</text>
+  <text x="68" y="502" class="small">instancia compartida · una base lógica por servicio</text>
+
+  <rect class="box" x="548" y="428" width="230" height="92" />
+  <text x="568" y="462" class="label">Redis</text>
+  <text x="568" y="484" class="small">cart:user:* · cart:anon:*</text>
+  <text x="568" y="502" class="small">persistencia AOF · TTL</text>
+
+  <rect class="box" x="808" y="428" width="344" height="92" />
+  <text x="828" y="462" class="label">RabbitMQ</text>
+  <text x="828" y="484" class="small">ladera.events · colas duraderas</text>
+  <text x="828" y="502" class="small">reintentos (TTL 3 s) · ladera.dlq</text>
+
+  <path class="line" d="M 130 336 L 130 424" />
+  <path class="line" d="M 312 336 L 312 424" />
+  <path class="line" d="M 494 336 L 494 424" />
+  <path class="line" d="M 676 336 L 676 424" />
+  <path class="line" d="M 858 336 L 858 424" />
+  <path class="line" d="M 1055 336 L 1055 424" />
+  <path class="line" d="M 676 336 L 662 424" />
+
+  <!-- Event flow -->
+  <text x="48" y="576" class="small">EVENTOS DE LA COMPRA</text>
+  <rect class="tag" x="48" y="594" width="1074" height="54" />
+  <text x="68" y="618" class="small">order.created</text>
+  <text x="186" y="618" class="small">→ payment.succeeded / payment.failed</text>
+  <text x="490" y="618" class="small">→ order.status_changed</text>
+  <text x="700" y="618" class="small">→ aviso por correo</text>
+  <text x="880" y="618" class="small">outbox + consumo idempotente</text>
+
+  <path class="dashed" d="M 676 336 C 720 392, 800 392, 858 452" />
+  <text x="728" y="382" class="small" fill="#b74724">outbox</text>
+</svg>

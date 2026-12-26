@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { posts, projects } from '@/data/site';
 import { portfolio } from '@/data/work';
+import { caseStudies } from '@/data/case-studies';
 
 const SITE_URL = 'https://portafolio.ricardober.world';
 
@@ -9,16 +10,26 @@ const staticPaths = [
   '/about/',
   '/contact/',
   '/projects/',
+  '/case-studies/',
   '/blog/',
 ];
 const projectPaths = projects.map((project) => `/projects/${project.slug}/`);
 const featuredPaths = portfolio(false).featured.map(
   (project) => `/projects/${project.slug}/`,
 );
+const caseStudyPaths = caseStudies.map(
+  (caseStudy) => `/case-studies/${caseStudy.slug}/`,
+);
 const postPaths = posts.map((post) => `/blog/${post.slug}/`);
 
 const basePaths = Array.from(
-  new Set([...staticPaths, ...projectPaths, ...featuredPaths, ...postPaths]),
+  new Set([
+    ...staticPaths,
+    ...projectPaths,
+    ...featuredPaths,
+    ...caseStudyPaths,
+    ...postPaths,
+  ]),
 );
 
 function localize(path: string, locale: 'en' | 'es') {

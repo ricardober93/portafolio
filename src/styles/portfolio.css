@@ -388,6 +388,86 @@ h3 {
   margin-top: 18px;
   font-size: 15px;
 }
+.case-home-lead {
+  max-width: 620px;
+  font-size: 18px;
+  margin: -12px 0 36px;
+}
+.case-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.case-home-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border: var(--line);
+  border-radius: 18px;
+  background: #ffffff;
+  min-width: 0;
+}
+.case-home-card:hover {
+  border-color: var(--accent);
+}
+.case-home-media {
+  overflow: hidden;
+  border-radius: 12px;
+  border: var(--line);
+  aspect-ratio: 16 / 10;
+  background: #e8d5c0;
+}
+.case-home-media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: top center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.case-home-company,
+.case-home-tags small {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #606158;
+}
+.case-home-card h3 {
+  display: block;
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.case-home-card h3 span {
+  color: var(--accent);
+}
+.case-home-card p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.case-home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.case-home-tags small {
+  border: var(--line);
+  border-radius: 40px;
+  padding: 4px 10px;
+  color: #545650;
+}
+.case-home-action {
+  font-size: 14px;
+  color: var(--accent);
+}
 article {
   align-items: start;
   padding: 70px 0;
@@ -464,6 +544,9 @@ figcaption {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .case-home-grid {
+    grid-template-columns: 1fr;
+  }
   section,
   footer,
   article {
@@ -502,6 +585,32 @@ figcaption {
   }
   .job p {
     margin: 4px 0;
+  }
+}
+@media (max-width: 640px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px 0 12px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 30px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  #language {
+    margin-left: auto;
+    padding-left: 10px;
   }
 }
 @media (max-width: 375px) {
@@ -565,5 +674,12 @@ figcaption {
   }
   .job {
     break-inside: avoid;
+  }
+}
+
+@media (max-width: 420px) {
+  header nav {
+    justify-content: center;
+    gap: 8px 20px;
   }
 }

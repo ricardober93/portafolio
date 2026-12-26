@@ -2,10 +2,14 @@
 import "@fontsource-variable/dm-sans/index.css";
 import Seo from "@/components/Seo.astro";
 import { portfolio } from "@/data/work";
+import { caseStudies, caseStudiesCopy } from "@/data/case-studies";
 import "../styles/portfolio.css";
 const { slug, es } = Astro.props;
 const { t, featured, apps, more, jobs, github } = portfolio(es);
 const home = es ? "/es/" : "/";
+const caseLocale = es ? "es" : "en";
+const caseCopy = caseStudiesCopy[caseLocale];
+const featuredCases = caseStudies.filter((item) => item.featured);
 const item = featured.find((p) => p.slug === slug);
 const suffix = item ? "projects/" + slug + "/" : "";
 const name = "Ricardo Bermúdez";
@@ -187,6 +191,9 @@ const workflowHooks = [
       </a>
       <nav>
         <a href={home + "#projects"}>{projects}</a>
+        <a href={home + (featuredCases.length ? "#case-studies" : "case-studies/")}>
+          {t("Case studies", "Casos de estudio")}
+        </a>
         <a href={home + "#experience"}>{experience}</a>
         <a href={home + "#workflow"}>{workflowLabel}</a>
         <a href={home + "#contact"}>{contact}</a>
@@ -295,6 +302,45 @@ const workflowHooks = [
               </div>
             ))}
           </section>
+          {featuredCases.length > 0 && (
+            <section id="case-studies">
+              <h2>{caseCopy.homeTitle}</h2>
+              <p class="case-home-lead">{caseCopy.homeLead}</p>
+              <div class="case-home-grid">
+                {featuredCases.map((item) => (
+                  <a
+                    class="case-home-card"
+                    href={home + "case-studies/" + item.slug + "/"}
+                  >
+                    {item.image && (
+                      <div class="case-home-media">
+                        <img
+                          src={item.image.src}
+                          alt={item.image.alt[caseLocale]}
+                        />
+                      </div>
+                    )}
+                    <span class="case-home-company">{item.company}</span>
+                    <h3>
+                      {item.title[caseLocale]} <span>↗</span>
+                    </h3>
+                    <p>{item.summary[caseLocale]}</p>
+                    <div class="case-home-tags">
+                      {item.categories.map((category) => (
+                        <small>{caseCopy.categories[category]}</small>
+                      ))}
+                    </div>
+                    <strong class="case-home-action">
+                      {caseCopy.explore} ↗
+                    </strong>
+                  </a>
+                ))}
+              </div>
+              <a class="workflow-link" href={home + "case-studies/"}>
+                {caseCopy.allCases} ↗
+              </a>
+            </section>
+          )}
           <section id="experience">
             <h2>{experience}</h2>
             {jobs.map(([company, position, date, summary]) => (

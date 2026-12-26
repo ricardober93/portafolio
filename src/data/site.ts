@@ -276,6 +276,7 @@ export const localeData: Record<Locale, LocaleContent> = {
     navigation: [
       { label: { en: 'Home', es: 'Inicio' }, href: '/' },
       { label: { en: 'Projects', es: 'Proyectos' }, href: '/projects' },
+      { label: { en: 'Case Studies', es: 'Casos de estudio' }, href: '/case-studies' },
       { label: { en: 'Blog', es: 'Blog' }, href: '/blog' },
       { label: { en: 'About', es: 'About' }, href: '/about' },
       { label: { en: 'Contact', es: 'Contacto' }, href: '/contact' },
@@ -952,6 +953,7 @@ export const localeData: Record<Locale, LocaleContent> = {
     navigation: [
       { label: { en: 'Home', es: 'Inicio' }, href: '/' },
       { label: { en: 'Projects', es: 'Proyectos' }, href: '/projects' },
+      { label: { en: 'Case Studies', es: 'Casos de estudio' }, href: '/case-studies' },
       { label: { en: 'Blog', es: 'Blog' }, href: '/blog' },
       { label: { en: 'About', es: 'About' }, href: '/about' },
       { label: { en: 'Contact', es: 'Contacto' }, href: '/contact' },

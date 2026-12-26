@@ -1,0 +1,227 @@
+---
+import CaseStudiesLayout from '@/layouts/CaseStudiesLayout.astro';
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import {
+  caseStudies,
+  caseStudiesCopy,
+  type CaseStudy,
+} from '@/data/case-studies';
+import { getLocale, localizeHref } from '@/data/site';
+
+export function getStaticPaths() {
+  return caseStudies.map((caseStudy) => ({
+    params: { slug: caseStudy.slug },
+    props: { caseStudy },
+  }));
+}
+
+const locale = getLocale(Astro.currentLocale);
+const copy = caseStudiesCopy[locale];
+const { caseStudy } = Astro.props as { caseStudy: CaseStudy };
+const pagePath = localizeHref(locale, `/case-studies/${caseStudy.slug}/`);
+const relatedCases = caseStudies.filter(
+  (item) =>
+    item.slug !== caseStudy.slug && caseStudy.relatedSlugs.includes(item.slug),
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: caseStudy.title[locale],
+  description: caseStudy.summary[locale],
+  url: 'https://portafolio.ricardober.world' + pagePath,
+  inLanguage: locale,
+  datePublished: caseStudy.year,
+  keywords: [
+    ...caseStudy.stack,
+    ...caseStudy.relatedPatterns.map((pattern) => pattern.name),
+  ].join(', '),
+  author: {
+    '@type': 'Person',
+    name: 'Ricardo Bermúdez',
+    url: 'https://portafolio.ricardober.world/',
+  },
+};
+---
+
+<CaseStudiesLayout
+  title={`${caseStudy.title[locale]} — ${caseStudy.company} | Ricardo Bermudez`}
+  description={caseStudy.summary[locale]}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <section class="cs-section">
+    <div class="cs-shell">
+      <a
+        class="cs-back"
+        href={localizeHref(locale, '/case-studies')}
+      >
+        ← {copy.backToCases}
+      </a>
+
+      <div class="cs-hero__grid">
+        <div class="cs-hero__copy">
+          <p class="cs-eyebrow">{caseStudy.company} · {copy.eyebrow}</p>
+          <h1 class="cs-title">{caseStudy.title[locale]}</h1>
+          <p class="cs-lead">{caseStudy.summary[locale]}</p>
+
+          <ul class="cs-hero__tags" aria-label={copy.meta.categories}>
+            {caseStudy.categories.map((category) => (
+              <li class="cs-chip">{copy.categories[category]}</li>
+            ))}
+          </ul>
+        </div>
+
+        <aside class="cs-meta" aria-label="Case study metadata">
+          <div class="cs-meta__item">
+            <span>{copy.meta.company}</span>
+            <strong>{caseStudy.company}</strong>
+          </div>
+          <div class="cs-meta__item">
+            <span>{copy.meta.role}</span>
+            <strong>{caseStudy.role[locale]}</strong>
+          </div>
+          <div class="cs-meta__item">
+            <span>{copy.meta.period}</span>
+            <strong>{caseStudy.period[locale]}</strong>
+          </div>
+          <div class="cs-meta__item">
+            <span>{copy.meta.stack}</span>
+            <div class="cs-stack">
+              {caseStudy.stack.map((item) => (
+                <span class="cs-chip">{item}</span>
+              ))}
+            </div>
+          </div>
+          <div class="cs-meta__item">
+            <span>{copy.meta.links}</span>
+            <div class="cs-links">
+              {caseStudy.links.map((link) => (
+                <a
+                  class="cs-button cs-button--secondary"
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {link.label[locale]} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {caseStudy.image && (
+        <figure class="cs-hero__media">
+          <img
+            src={caseStudy.image.src}
+            alt={caseStudy.image.alt[locale]}
+            width="1200"
+            height="750"
+          />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="cs-shell cs-body">
+      {caseStudy.sections.map((section, index) => (
+        <article class="cs-block" id={section.id}>
+          <div class="cs-block__head">
+            <span class="cs-block__num">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h2>{copy.sections[section.id]}</h2>
+          </div>
+          <div class="cs-block__content">
+            <p>{section.body[locale]}</p>
+
+            {section.id === 'my-contribution' && (
+              <div class="cs-callouts">
+                <div class="cs-callout">
+                  <p class="cs-eyebrow">{copy.contributionLabel}</p>
+                  <p>{caseStudy.contribution[locale]}</p>
+                </div>
+                <div class="cs-callout">
+                  <p class="cs-eyebrow">{copy.outcomesLabel}</p>
+                  <p>{caseStudy.outcomes[locale]}</p>
+                </div>
+              </div>
+            )}
+
+            {section.id === 'architecture' && caseStudy.diagram && (
+              <figure class="cs-diagram">
+                <img
+                  src={caseStudy.diagram.src[locale]}
+                  alt={caseStudy.diagram.alt[locale]}
+                  loading="lazy"
+                  width="1200"
+                  height="680"
+                />
+                <figcaption>
+                  <span class="cs-eyebrow">{copy.diagramLabel}</span>
+                  {caseStudy.diagram.caption[locale]}
+                </figcaption>
+              </figure>
+            )}
+
+            {section.id === 'impact' && caseStudy.metrics.length > 0 && (
+              <div class="cs-metrics">
+                <p class="cs-eyebrow">{copy.metricsLabel}</p>
+                <div class="cs-metrics__grid">
+                  {caseStudy.metrics.map((metric) => (
+                    <div class="cs-metric">
+                      <strong>{metric.value}</strong>
+                      <span>{metric.label[locale]}</span>
+                      <p>{metric.context[locale]}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {section.id === 'related-architecture' && (
+              <div class="cs-patterns">
+                <p class="cs-eyebrow">{copy.meta.patterns}</p>
+                <div class="cs-patterns__grid">
+                  {caseStudy.relatedPatterns.map((pattern) => (
+                    <div class="cs-pattern">
+                      <strong>{pattern.name}</strong>
+                      <p>{pattern.description[locale]}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {relatedCases.length > 0 && (
+    <section class="cs-section">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">{copy.meta.related}</p>
+        <div class="case-grid">
+          {relatedCases.map((item) => (
+            <CaseStudyCard caseStudy={item} locale={locale} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cs-section">
+    <div class="cs-shell cs-cta">
+      <div>
+        <p class="cs-eyebrow">{copy.ctaEyebrow}</p>
+        <h2>{copy.ctaTitle}</h2>
+      </div>
+      <a class="cs-button" href={localizeHref(locale, '/contact')}>
+        {copy.ctaAction} ↗
+      </a>
+    </div>
+  </section>
+</CaseStudiesLayout>

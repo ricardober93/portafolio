@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/dm-sans/index.css';
+import Seo from '@/components/Seo.astro';
+import {
+  getLocale,
+  localizeHref,
+  stripLocalePrefix,
+} from '@/data/site';
+import '../styles/case-studies.css';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article' | 'profile';
+  image?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const locale = getLocale(Astro.currentLocale);
+const es = locale === 'es';
+const {
+  title,
+  description,
+  type = 'website',
+  image,
+  jsonLd,
+} = Astro.props;
+
+const home = es ? '/es/' : '/';
+const currentPath = stripLocalePrefix(Astro.url.pathname);
+const englishHref = localizeHref('en', currentPath);
+const spanishHref = localizeHref('es', currentPath);
+const caseStudiesHref = localizeHref(locale, '/case-studies/');
+const contactHref = localizeHref(locale, '/contact/');
+
+const labels = es
+  ? {
+      projects: 'Proyectos',
+      caseStudies: 'Casos de estudio',
+      experience: 'Experiencia',
+      workflow: 'Workflow',
+      contact: 'Contacto',
+      footerTitle: 'Trabajemos juntos',
+      skip: 'Saltar al contenido',
+    }
+  : {
+      projects: 'Projects',
+      caseStudies: 'Case studies',
+      experience: 'Experience',
+      workflow: 'Workflow',
+      contact: 'Contact',
+      footerTitle: 'Let’s work together',
+      skip: 'Skip to content',
+    };
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <Seo
+      title={title}
+      description={description}
+      locale={locale}
+      type={type}
+      image={image}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body>
+    <a class="cs-skip" href="#content">{labels.skip}</a>
+    <header>
+      <a class="brand" href={home}>rb<span>.</span></a>
+      <nav>
+        <a href={home + '#projects'}>{labels.projects}</a>
+        <a href={caseStudiesHref} aria-current="page">{labels.caseStudies}</a>
+        <a href={home + '#experience'}>{labels.experience}</a>
+        <a href={home + '#workflow'}>{labels.workflow}</a>
+        <a href={contactHref}>{labels.contact}</a>
+      </nav>
+      <a
+        id="language"
+        href={es ? englishHref : spanishHref}
+        lang={es ? 'en' : 'es'}
+        aria-label={es ? 'English' : 'Español'}
+      >
+        {es ? 'EN' : 'ES'} ↗
+      </a>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer id="contact">
+      <h2>{labels.footerTitle}</h2>
+      <div class="links">
+        <a href="mailto:ribermudezt@gmail.com">ribermudezt@gmail.com ↗</a>
+        <a href="https://www.linkedin.com/in/ricardotellez7/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/ricardober93" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://wa.me/573145063381" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .cs-skip {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: #252621;
+    color: white;
+    border-radius: 40px;
+    transform: translateY(-160%);
+    transition: transform 160ms ease;
+  }
+  .cs-skip:focus {
+    transform: translateY(0);
+    color: white;
+  }
+  header nav a[aria-current='page'] {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import {
+  caseStudiesCopy,
+  type CaseStudy,
+} from '@/data/case-studies';
+import { localizeHref, type Locale } from '@/data/site';
+
+const { caseStudy, locale = 'en' } = Astro.props as {
+  caseStudy: CaseStudy;
+  locale?: Locale;
+};
+
+const copy = caseStudiesCopy[locale];
+const href = localizeHref(locale, `/case-studies/${caseStudy.slug}`);
+---
+
+<article class="case-card">
+  <a class="case-card__link" href={href}>
+    {caseStudy.image && (
+      <div class="case-card__media">
+        <img
+          src={caseStudy.image.src}
+          alt={caseStudy.image.alt[locale]}
+          loading="lazy"
+          width="640"
+          height="400"
+        />
+      </div>
+    )}
+
+    <div class="case-card__body">
+      <div class="case-card__top">
+        <span class="cs-eyebrow">{caseStudy.company}</span>
+        <span class="case-card__year">{caseStudy.year}</span>
+      </div>
+
+      <h3>{caseStudy.title[locale]}</h3>
+      <p class="case-card__summary">{caseStudy.summary[locale]}</p>
+
+      <ul class="case-card__tags" aria-label={copy.meta.categories}>
+        {caseStudy.categories.map((category) => (
+          <li class="cs-chip">{copy.categories[category]}</li>
+        ))}
+      </ul>
+
+      <div class="case-card__bottom">
+        <span>{copy.explore}</span>
+        <span aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </a>
+</article>
