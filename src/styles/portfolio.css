@@ -722,7 +722,6 @@ figcaption {
 .pitch::after {inset:17% 14%;border-radius:50%;background:none}
 .pitch img {position:absolute;width:51%;top:10%;transform:rotate(9deg);box-shadow:10px 24px 38px #63200666}
 .pitch:hover img,.pitch:focus-visible img {transform:rotate(5deg) translateY(-2%)}
-.pitch strong {position:absolute;bottom:6%;left:6%;padding:10px 16px;background:#fcfbf8;border-radius:30px;font-size:14px}
 #projects>small,#case-studies>small {display:block;margin-bottom:14px;color:var(--accent);font-weight:600}
 #projects h2,#case-studies h2 {font-size:clamp(34px,4.4vw,58px)}
 .lead-product {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#252621;color:#fff;border-radius:18px;overflow:hidden;margin-bottom:36px}
@@ -771,4 +770,59 @@ figcaption {
   .opening em {margin-left:.22em}
   .opening h2 {font-size:15pt;margin:4px 0}
   .opening p {font-size:11pt;max-width:none}
+}
+
+.showcase {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.showcase label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  font-weight:700;
+  cursor:pointer;
+  border-bottom:var(--line);
+}
+.showcase input {accent-color:var(--accent);margin:0}
+.showcase label:has(:checked) {color:var(--accent);border-bottom:2px solid}
+.showcase label:has(:focus-visible) {outline:2px solid var(--accent)}
+.pitch {grid-column:1/-1}
+.pitch.pilot {background:radial-gradient(circle at 28% 24%,#c5eae3,#488782)}
+.showcase:not(:has([value=timon]:checked)) .pilot,
+.showcase:has([value=timon]:checked) .pitch:not(.pilot) {display:none}
+.pitch strong {
+  position:absolute;
+  inset:auto 5% 5%;
+  padding:12px 16px;
+  background:#fcfbf8;
+  border-radius:14px;
+  font-size:14px;
+}
+#training {display:grid;grid-template-columns:1fr 2fr;gap:32px}
+#training img {width:140px;height:auto;border:0;box-shadow:none;border-radius:0}
+#training h3 {margin:28px 0 8px;font-size:21px}
+#training a {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  padding:12px 0;
+  border-top:var(--line);
+}
+#training b {font-weight:600}
+#training small {white-space:nowrap}
+#training div > small {white-space:normal}
+@media(max-width:760px) {
+  #training {grid-template-columns:1fr;gap:12px}
+  #training > div:first-child {display:flex;align-items:center;justify-content:space-between}
+  #training h2 {margin:0}
+  #training img {width:100px;height:auto}
+  #training a {flex-direction:column;gap:4px}
+}
+@media print {
+  .showcase {display:none}
 }

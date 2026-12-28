@@ -87,14 +87,30 @@ export function portfolio(es: boolean) {
       ),
     },
   ];
+  const training = [
+    { topic: t("Applied AI", "IA aplicada"), courses: [
+      ["ml-ai", "Fundamentals of Machine Learning and Artificial Intelligence"],
+      ["use-cases", "Exploring Artificial Intelligence Use Cases and Applications"],
+      ["generative-ai", "Developing Generative Artificial Intelligence Solutions"],
+      ["bedrock", "Amazon Bedrock Getting Started"],
+      ["quick", "AWS SimuLearn: Chat e información con tecnología de IA con AWS Quick"],
+    ] },
+    { topic: t("Responsible AI and security", "IA responsable y seguridad"), courses: [
+      ["responsible-ai", "Responsible Artificial Intelligence Practices"],
+      ["security", "Security, Compliance, and Governance for AI Solutions"],
+    ] },
+    { topic: t("Cloud", "Nube"), courses: [
+      ["cloud", "AWS Cloud Practitioner Essentials"],
+    ] },
+  ];
   const timon = {
     slug: "timon",
     name: "TIMÓN",
     href: "https://timon.ricardober.world/",
     type: t("Beauty salons · Web", "Salones de belleza · Web"),
     story: t(
-      "I built TIMÓN so salon owners can schedule appointments, record sales and check the daily cash balance in one place.",
-      "Creé TIMÓN para que quienes gestionan un salón de belleza puedan organizar citas, registrar ventas y revisar el cierre de caja en un solo lugar.",
+      "I built TIMÓN to manage salon bookings, sales and daily cash balances. I’m testing an AI assistant with Cloudflare Workers AI that drafts messages for the owner to review.",
+      "Creé TIMÓN para gestionar citas, ventas y cierres de caja en salones de belleza. Estoy probando un copiloto con Cloudflare Workers AI que redacta mensajes para que el dueño los revise.",
     ),
     alt: t("TIMÓN welcome screen with a sailboat", "Pantalla de bienvenida de TIMÓN con un velero"),
   };
@@ -226,5 +242,5 @@ export function portfolio(es: boolean) {
       ),
     ],
   ];
-  return { t, featured, timon, apps, more, jobs, github };
+  return { t, featured, timon, apps, more, jobs, github, training };
 }

@@ -5,7 +5,7 @@ import { portfolio } from "@/data/work";
 import { caseStudies, caseStudiesCopy } from "@/data/case-studies";
 import "../styles/portfolio.css";
 const { slug, es } = Astro.props;
-const { t, featured, timon, apps, more, jobs, github } = portfolio(es);
+const { t, featured, timon, apps, more, jobs, github, training } = portfolio(es);
 const home = es ? "/es/" : "/";
 const caseLocale = es ? "es" : "en";
 const caseCopy = caseStudiesCopy[caseLocale];
@@ -249,16 +249,24 @@ const workflowHooks = [
               <div class="location">Medellín, Colombia</div>
               <h1>Ricardo<br /><em>Bermúdez</em><span>.</span></h1>
               <h2>{role}</h2>
-              <p>{t("I build mobile apps and the systems behind them, from team scheduling to payment orchestration.", "Creo aplicaciones móviles y los sistemas que las hacen funcionar, desde la gestión de equipos hasta la orquestación de pagos.")}</p>
+              <p>{t("I build web and mobile apps and use AI for everyday tasks like following up with clients.", "Creo aplicaciones web y móviles e integro IA en tareas cotidianas como el seguimiento de clientes.")}</p>
               <div class="links">
                 <a class="button" href="#projects">{projects} ↓</a>
                 <a href="#case-studies">{t("Case studies", "Casos de estudio")} ↓</a>
               </div>
             </div>
-            <a class="pitch" href={home + "projects/kampeon/"}>
-              <img src="/work/kampeon.webp" alt={spotlight.alt} fetchpriority="high" />
-              <strong>KAMPEÓN ↗</strong>
-            </a>
+            <div class="showcase" role="radiogroup" aria-label={t("Featured projects", "Proyectos destacados")}>
+              <label><input type="radio" name="project" checked /> KAMPEÓN</label>
+              <label><input type="radio" name="project" value="timon" /> TIMÓN</label>
+              <a class="pitch" href={home + "projects/kampeon/"}>
+                <img src="/work/kampeon.webp" alt={spotlight.alt} fetchpriority="high" />
+                <strong>{spotlight.line} ↗</strong>
+              </a>
+              <a class="pitch pilot" href={timon.href}>
+                <img src="/work/timon.png" alt={timon.alt} />
+                <strong>{t("Salon bookings, sales and cash tracking. An AI pilot drafts messages for your review.", "Citas, ventas y caja para tu salón. Un piloto de IA redacta mensajes para que los revises.")} ↗</strong>
+              </a>
+            </div>
           </section>
           <section id="projects">
             <small>01 / {t("Product design & development","Diseño y desarrollo")}</small>
@@ -357,6 +365,29 @@ const workflowHooks = [
                 </div>
               </div>
             ))}
+          </section>
+          <section id="training">
+            <div>
+              <h2>{t("AWS training", "Formación AWS")}</h2>
+              <img src="/aws/cloud-quest.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Cloud Practitioner training badge", "Insignia de formación AWS Cloud Quest Cloud Practitioner")} />
+            </div>
+            <div>
+              <small>AWS Training &amp; Certification · {t("8 course completion certificates", "8 certificados de finalización")}</small>
+              {training.map(({ topic, courses }) => (
+                <div>
+                  <h3>{topic}</h3>
+                  {courses.map(([file, title]) => {
+                    const date = file === "quick" ? "2026-12-25" : "2026-12-28";
+                    return (
+                      <a href={"/aws/" + file + ".pdf"}>
+                        <b lang={file === "quick" ? "es" : "en"}>{title}</b>
+                        <small><time datetime={date}>{new Date(date).toLocaleDateString(es ? "es-CO" : "en-US", { dateStyle: "medium", timeZone: "UTC" })}</time> · {file === "quick" ? "ES" : "ES-LATAM"} · PDF ↗</small>
+                      </a>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </section>
           <section id="workflow">
             <h2>{t("Agentic workflow", "Workflow agéntico")}</h2>
