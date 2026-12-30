@@ -372,13 +372,23 @@ const workflowHooks = [
           </section>
           <section id="training">
             <div>
-              <h2>{t("AWS training", "Formación AWS")}</h2>
+              <h2>{t("Training and certifications", "Formación y certificaciones")}</h2>
               <div class="training-badges">
                 <img src="/aws/cloud-quest-ai.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Generative AI Practitioner training badge", "Insignia de formación AWS Cloud Quest Generative AI Practitioner")} />
                 <img src="/aws/cloud-quest.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Cloud Practitioner training badge", "Insignia de formación AWS Cloud Quest Cloud Practitioner")} />
               </div>
             </div>
             <div>
+              <div class="csharp-certificate">
+                <small>freeCodeCamp · Microsoft</small>
+                <a href="/foundational-c-sharp-with-microsoft.pdf">
+                  <b lang="en">Foundational C# with Microsoft</b>
+                  <small><time datetime="2026-12-30">{t("Dec 30, 2026", "30 dic 2026")}</time> · EN · PDF ↗</small>
+                </a>
+                <a href="https://www.freecodecamp.org/certification/fcc-21a00ddc-9843-449b-9d9f-c5fdeaa083de/foundational-c-sharp-with-microsoft">
+                  {t("Verify on freeCodeCamp", "Verificar en freeCodeCamp")} ↗
+                </a>
+              </div>
               <small>AWS Training &amp; Certification · {t("9 course completion certificates", "9 certificados de finalización")}</small>
               {training.map(({ topic, courses }) => (
                 <div>

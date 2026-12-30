@@ -829,11 +829,13 @@ figcaption {
   border-top:var(--line);
 }
 #training b {font-weight:600}
+.csharp-certificate {margin-bottom:32px}
+#training .csharp-certificate a + a {border:0;padding:0;font-size:14px;width:fit-content}
 #training small {white-space:nowrap}
 #training div > small {white-space:normal}
 @media(max-width:760px) {
   #training {grid-template-columns:1fr;gap:12px}
-  #training > div:first-child {display:flex;align-items:center;justify-content:space-between}
+  #training > div:first-child {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
   #training h2 {margin:0}
   .training-badges {flex-wrap:nowrap}
   #training img {width:min(20vw,100px);height:auto}
