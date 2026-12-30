@@ -14,7 +14,7 @@ const spotlight = featured.find(p => p.slug === 'kampeon')!;
 const item = featured.find((p) => p.slug === slug);
 const suffix = item ? "projects/" + slug + "/" : "";
 const name = "Ricardo Bermúdez";
-const role = "Software Engineer & Product Builder";
+const role = t("Software Engineer & Product Builder", "Ingeniero de software y creador de productos");
 const intro = t(
   "I design and build web and mobile products, from the first sketch to the app store.",
   "Diseño y desarrollo productos web y móviles, desde el primer boceto hasta la publicación.",
@@ -22,7 +22,7 @@ const intro = t(
 const siteUrl = "https://portafolio.ricardober.world";
 const linkedin = "https://www.linkedin.com/in/ricardotellez7/";
 const pagePath = home + suffix;
-const pageTitle = item ? item.name + " — " + name : name + " — " + role;
+const pageTitle = item ? `${item.name} — ${item.type} | ${name}` : name + " — " + role;
 const pageDescription = item?.line ?? intro;
 const personId = siteUrl + "/#person";
 const jsonLd = item
@@ -255,17 +255,21 @@ const workflowHooks = [
                 <a href="#case-studies">{t("Case studies", "Casos de estudio")} ↓</a>
               </div>
             </div>
-            <div class="showcase" role="radiogroup" aria-label={t("Featured projects", "Proyectos destacados")}>
-              <label><input type="radio" name="project" checked /> KAMPEÓN</label>
-              <label><input type="radio" name="project" value="timon" /> TIMÓN</label>
-              <a class="pitch" href={home + "projects/kampeon/"}>
-                <img src="/work/kampeon.webp" alt={spotlight.alt} fetchpriority="high" />
-                <strong>{spotlight.line} ↗</strong>
-              </a>
-              <a class="pitch pilot" href={timon.href}>
-                <img src="/work/timon.png" alt={timon.alt} />
-                <strong>{t("Salon bookings, sales and cash tracking. An AI pilot drafts messages for your review.", "Citas, ventas y caja para tu salón. Un piloto de IA redacta mensajes para que los revises.")} ↗</strong>
-              </a>
+            <div class="showcase">
+              <div class="project-controls" role="radiogroup" aria-label={t("Featured projects", "Proyectos destacados")}>
+                <label><input type="radio" name="project" checked /> KAMPEÓN</label>
+                <label><input type="radio" name="project" value="timon" /> TIMÓN</label>
+              </div>
+              <div class="project-track">
+                <a class="pitch" href={home + "projects/kampeon/"}>
+                  <img src="/work/kampeon.webp" alt={spotlight.alt} fetchpriority="high" />
+                  <strong>{spotlight.line} ↗</strong>
+                </a>
+                <a class="pitch pilot" href={timon.href}>
+                  <img src="/work/timon.png" alt={timon.alt} />
+                  <strong>{t("Salon bookings, sales and cash tracking. An AI pilot drafts messages for your review.", "Citas, ventas y caja para tu salón. Un piloto de IA redacta mensajes para que los revises.")} ↗</strong>
+                </a>
+              </div>
             </div>
           </section>
           <section id="projects">
@@ -506,6 +510,34 @@ const workflowHooks = [
       </div>
     </footer>
     <script>
+      const track = document.querySelector<HTMLElement>(".project-track");
+      if (track) {
+        const controls = document.querySelectorAll<HTMLInputElement>(".project-controls input");
+        const slides = track.querySelectorAll<HTMLAnchorElement>(".pitch");
+        function selectSlide(index: number) {
+          controls[index].checked = true;
+          slides.forEach((slide, i) => {
+            slide.tabIndex = i === index ? 0 : -1;
+          });
+        }
+        track.classList.add("scrollable");
+        controls.forEach((control, index) => {
+          control.addEventListener("change", () => {
+            selectSlide(index);
+            track.scrollTo({ left: index * track.clientWidth });
+          });
+        });
+        function updateSelection() {
+          if (!track?.clientWidth) return;
+          const position = track.scrollLeft / track.clientWidth;
+          const active = Math.round(position);
+          if (Math.abs(position - active) > 0.01 || !controls[active]) return;
+          selectSlide(active);
+        }
+        track.addEventListener("scroll", updateSelection);
+        updateSelection();
+      }
+
       const lang = document.querySelector<HTMLAnchorElement>("#language");
       function sync() {
         if (lang) lang.hash = location.hash;

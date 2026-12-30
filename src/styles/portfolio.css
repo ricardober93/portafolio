@@ -773,6 +773,10 @@ figcaption {
 }
 
 .showcase {
+  min-width:0;
+}
+.project-controls {
+  margin-bottom:12px;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
@@ -790,10 +794,20 @@ figcaption {
 .showcase input {accent-color:var(--accent);margin:0}
 .showcase label:has(:checked) {color:var(--accent);border-bottom:2px solid}
 .showcase label:has(:focus-visible) {outline:2px solid var(--accent)}
-.pitch {grid-column:1/-1}
+.project-track.scrollable {
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .project-track.scrollable {scroll-behavior:smooth}
+}
+.pitch {flex:0 0 100%;scroll-snap-align:start}
+.pitch:focus-visible {outline-offset:-5px;outline-color:#202320}
 .pitch.pilot {background:radial-gradient(circle at 28% 24%,#c5eae3,#488782)}
-.showcase:not(:has([value=timon]:checked)) .pilot,
-.showcase:has([value=timon]:checked) .pitch:not(.pilot) {display:none}
+.showcase:not(:has([value=timon]:checked)) .project-track:not(.scrollable) .pilot,
+.showcase:has([value=timon]:checked) .project-track:not(.scrollable) .pitch:not(.pilot) {display:none}
 .pitch strong {
   position:absolute;
   inset:auto 5% 5%;

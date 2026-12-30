@@ -1075,9 +1075,9 @@ export const localeData: Record<Locale, LocaleContent> = {
         ctaSecondary: 'LinkedIn',
       },
       about: {
-        title: 'About | Ricardo Bermudez',
+        title: 'Sobre mí | Ricardo Bermúdez',
         description: 'Sobre mi experiencia, enfoque y forma de construir software.',
-        eyebrow: 'About / Contacto',
+        eyebrow: 'Sobre mí / Contacto',
         titleText: 'DEL DISEÑO A LA ENTREGA.',
         lead:
           'Construyo software con criterio de producto y una mirada de diseño. Eso me deja moverme con comodidad entre contexto UX, ejecución frontend y las decisiones backend que hacen falta para entregar productos complejos.',
@@ -1127,7 +1127,7 @@ export const localeData: Record<Locale, LocaleContent> = {
         ctaPrimary: 'Contacto',
       },
       blogIndex: {
-        title: 'Blog | Ricardo Bermudez',
+        title: 'Blog de ingeniería de software | Ricardo Bermúdez',
         description: 'Notas sobre entrega de software, decisiones de producto y trabajo asistido por IA.',
         eyebrow: 'Field notes',
         titleText: 'NOTAS DEL BUILD.',
