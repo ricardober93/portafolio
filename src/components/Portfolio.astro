@@ -369,19 +369,22 @@ const workflowHooks = [
           <section id="training">
             <div>
               <h2>{t("AWS training", "Formación AWS")}</h2>
-              <img src="/aws/cloud-quest.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Cloud Practitioner training badge", "Insignia de formación AWS Cloud Quest Cloud Practitioner")} />
+              <div class="training-badges">
+                <img src="/aws/cloud-quest-ai.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Generative AI Practitioner training badge", "Insignia de formación AWS Cloud Quest Generative AI Practitioner")} />
+                <img src="/aws/cloud-quest.png" width="140" height="140" loading="lazy" alt={t("AWS Cloud Quest Cloud Practitioner training badge", "Insignia de formación AWS Cloud Quest Cloud Practitioner")} />
+              </div>
             </div>
             <div>
-              <small>AWS Training &amp; Certification · {t("8 course completion certificates", "8 certificados de finalización")}</small>
+              <small>AWS Training &amp; Certification · {t("9 course completion certificates", "9 certificados de finalización")}</small>
               {training.map(({ topic, courses }) => (
                 <div>
                   <h3>{topic}</h3>
-                  {courses.map(([file, title]) => {
-                    const date = file === "quick" ? "2026-12-25" : "2026-12-28";
+                  {courses.map(([file, title, completed, language]) => {
+                    const date = completed ?? (file === "quick" ? "2026-12-25" : "2026-12-28");
                     return (
                       <a href={"/aws/" + file + ".pdf"}>
                         <b lang={file === "quick" ? "es" : "en"}>{title}</b>
-                        <small><time datetime={date}>{new Date(date).toLocaleDateString(es ? "es-CO" : "en-US", { dateStyle: "medium", timeZone: "UTC" })}</time> · {file === "quick" ? "ES" : "ES-LATAM"} · PDF ↗</small>
+                        <small><time datetime={date}>{new Date(date).toLocaleDateString(es ? "es-CO" : "en-US", { dateStyle: "medium", timeZone: "UTC" })}</time> · {language ?? (file === "quick" ? "ES" : "ES-LATAM")} · PDF ↗</small>
                       </a>
                     );
                   })}
@@ -482,7 +485,7 @@ const workflowHooks = [
             <a
               class="button"
               id="cv"
-              href="/Ricardo_Bermudez_Applied_AI_Engineer.pdf"
+              href="/Ricardo_Bermudez_Applied_AI_Engineer.pdf?v=20261230"
               target="_blank"
               rel="noopener"
             >

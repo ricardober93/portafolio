@@ -89,6 +89,7 @@ export function portfolio(es: boolean) {
   ];
   const training = [
     { topic: t("Applied AI", "IA aplicada"), courses: [
+      ["cloud-quest-ai", "AWS Cloud Quest: Generative AI Practitioner", "2026-12-30", "EN"],
       ["ml-ai", "Fundamentals of Machine Learning and Artificial Intelligence"],
       ["use-cases", "Exploring Artificial Intelligence Use Cases and Applications"],
       ["generative-ai", "Developing Generative Artificial Intelligence Solutions"],

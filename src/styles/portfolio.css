@@ -803,6 +803,7 @@ figcaption {
   font-size:14px;
 }
 #training {display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.training-badges {display:flex;gap:8px;flex-wrap:wrap}
 #training img {width:140px;height:auto;border:0;box-shadow:none;border-radius:0}
 #training h3 {margin:28px 0 8px;font-size:21px}
 #training a {
@@ -820,7 +821,8 @@ figcaption {
   #training {grid-template-columns:1fr;gap:12px}
   #training > div:first-child {display:flex;align-items:center;justify-content:space-between}
   #training h2 {margin:0}
-  #training img {width:100px;height:auto}
+  .training-badges {flex-wrap:nowrap}
+  #training img {width:min(20vw,100px);height:auto}
   #training a {flex-direction:column;gap:4px}
 }
 @media print {
